@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontis · 衔远科技 — 通专融合 · 重新定义专家AI</title>
+<link rel="preload" href="fonts/SourceHanSansCN-Heavy.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/SourceHanSansCN-Bold.otf" as="font" type="font/otf" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@font-face{font-family:'Source Han Sans CN';src:url('fonts/SourceHanSansCN-Light.otf') format('opentype');font-weight:300;font-display:swap;}
+@font-face{font-family:'Source Han Sans CN';src:url('fonts/SourceHanSansCN-Regular.otf') format('opentype');font-weight:400;font-display:swap;}
+@font-face{font-family:'Source Han Sans CN';src:url('fonts/SourceHanSansCN-Medium.otf') format('opentype');font-weight:500;font-display:swap;}
+@font-face{font-family:'Source Han Sans CN';src:url('fonts/SourceHanSansCN-Bold.otf') format('opentype');font-weight:700;font-display:swap;}
+@font-face{font-family:'Source Han Sans CN';src:url('fonts/SourceHanSansCN-Heavy.otf') format('opentype');font-weight:900;font-display:swap;}
+
+:root{
+  --cy:#00C1D4; --cy-2:#7EE4EE; --cy-dim:#008a98;
+  --or:#FA5F26;
+  --bk:#050608; --bk-1:#0A0B0E; --bk-2:#0E1014; --bk-3:#14171C; --bk-4:#1B1F25;
+  --wh:#FFFFFF; --paper:#F4F5F7;
+  --mg:#8A8F96; --mg-2:#5A5F66;
+  --line: rgba(255,255,255,0.06);
+  --line-2: rgba(255,255,255,0.10);
+  --line-3: rgba(255,255,255,0.18);
+  --font-en:'Space Grotesk','Helvetica Neue',system-ui,sans-serif;
+  --font-cn:'Source Han Sans CN','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-mono:'Space Mono','SF Mono','Consolas',monospace;
+  --pad: clamp(20px, 4vw, 56px);
+  --maxw: 1440px;
+  --nav-h: 68px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+html,body{background:var(--bk);color:var(--wh);font-family:var(--font-cn);-webkit-font-smoothing:antialiased;}
+body{font-size:14px;line-height:1.6;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+::selection{background:var(--cy);color:var(--bk);}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:var(--bk);}
+::-webkit-scrollbar-thumb{background:#222;}
+::-webkit-scrollbar-thumb:hover{background:#333;}
+
+/* Mono ALL-CAPS labels */
+.mono{font-family:var(--font-mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--mg);}
+.mono.cy{color:var(--cy);}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--cy);}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--cy);}
+
+/* ── NAV ─────────────────────────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  background:rgba(5,6,8,0.55);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;padding:0 var(--pad);
+  font-family:var(--font-en);
+  transition:background .25s, border-color .25s;
+}
+.nav.solid{background:rgba(5,6,8,0.92);}
+.nav-inner{max-width:var(--maxw);width:100%;margin:0 auto;display:flex;align-items:center;gap:32px;}
+.nav-logo{display:flex;align-items:center;gap:14px;}
+.nav-logo svg{height:22px;width:auto;}
+.nav-logo .zh{font-family:var(--font-cn);font-size:11px;color:var(--mg);letter-spacing:0.28em;padding-left:14px;border-left:1px solid var(--line-2);}
+.nav-links{display:flex;gap:0;flex:1;justify-content:center;}
+.nav-links a{
+  padding:0 18px;height:var(--nav-h);display:flex;align-items:center;gap:8px;
+  font-size:13px;color:rgba(255,255,255,0.70);
+  letter-spacing:0.02em;
+  transition:color .2s;position:relative;
+}
+.nav-links a:hover{color:var(--wh);}
+.nav-links a.active{color:var(--wh);}
+.nav-links a.active::after{content:"";position:absolute;bottom:-1px;left:18px;right:18px;height:1px;background:var(--cy);}
+.nav-links a .num{font-family:var(--font-mono);font-size:9px;color:var(--cy);letter-spacing:0.2em;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.lang-switch{
+  display:flex;align-items:center;gap:0;border:1px solid var(--line-3);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;
+}
+.lang-switch span{padding:6px 10px;color:var(--mg);cursor:pointer;}
+.lang-switch span.on{background:var(--wh);color:var(--bk);}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:13px 22px;
+  font-family:var(--font-en);font-size:12.5px;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  border:1px solid var(--cy);background:var(--cy);color:var(--bk);
+  cursor:pointer;transition:all .2s ease;white-space:nowrap;
+}
+.btn:hover{background:var(--cy-2);border-color:var(--cy-2);}
+.btn .arr{transition:transform .25s;}
+.btn:hover .arr{transform:translateX(5px);}
+.btn-ghost{background:transparent;color:var(--wh);border:1px solid var(--line-3);}
+.btn-ghost:hover{background:var(--wh);color:var(--bk);border-color:var(--wh);}
+.btn-sm{padding:9px 16px;font-size:11px;}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero{
+  position:relative;min-height:100vh;
+  padding:calc(var(--nav-h) + 64px) var(--pad) 64px;
+  overflow:hidden;
+  background:var(--bk);
+  border-bottom:1px solid var(--line);
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 38%, rgba(0,193,212,0.10), transparent 70%),
+    linear-gradient(180deg, transparent 0%, transparent 70%, rgba(5,6,8,0.95) 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:80px 80px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 80%);
+  pointer-events:none;
+}
+.hero-rail-top{
+  position:absolute;top:var(--nav-h);left:0;right:0;z-index:3;
+  display:flex;justify-content:space-between;
+  padding:14px var(--pad);
+  border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.25em;color:var(--mg);text-transform:uppercase;
+}
+.hero-rail-top .pill{display:inline-flex;align-items:center;gap:8px;}
+.hero-rail-top .pill::before{content:"";width:6px;height:6px;background:var(--cy);border-radius:50%;animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.4);}}
+.hero-rail-top .right{display:flex;gap:24px;}
+.hero-rail-top .right span b{color:var(--wh);font-weight:700;}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:var(--maxw);margin:0 auto;width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr) 420px;
+  gap:64px;align-items:center;min-height:calc(100vh - var(--nav-h) - 128px);
+}
+.hero-left{padding:32px 0;}
+.hero-eyebrow{margin-bottom:32px;}
+
+.hero-h1{
+  font-family:var(--font-cn);font-weight:900;
+  font-size:clamp(48px, 7.5vw, 116px);
+  line-height:0.95;letter-spacing:-0.045em;color:var(--wh);
+  margin-bottom:32px;
+}
+.hero-h1 .row{display:block;overflow:hidden;}
+.hero-h1 .row span{display:inline-block;}
+.hero-h1 .cy{
+  background:linear-gradient(180deg, var(--cy) 0%, var(--cy-2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-h1 .stroke{
+  -webkit-text-stroke:1.5px var(--wh);color:transparent;
+  font-weight:900;
+}
+
+.hero-en{
+  font-family:var(--font-en);font-size:14px;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;
+  color:var(--mg);margin-bottom:28px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-en::before{content:"";width:24px;height:1px;background:var(--mg-2);}
+
+.hero-sub{
+  max-width:560px;font-size:16px;line-height:1.75;color:rgba(255,255,255,0.72);
+  font-weight:300;margin-bottom:40px;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--line-2);
+  padding-top:24px;
+}
+.hero-meta .m{padding-right:16px;border-right:1px solid var(--line);}
+.hero-meta .m:last-child{border-right:none;}
+.hero-meta .num{
+  font-family:var(--font-en);font-size:32px;font-weight:700;
+  letter-spacing:-0.03em;line-height:1;color:var(--wh);
+  font-variant-numeric:tabular-nums;
+}
+.hero-meta .num i{font-style:normal;color:var(--cy);font-size:0.5em;margin-left:3px;letter-spacing:0;}
+.hero-meta .lbl{font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--mg);text-transform:uppercase;margin-top:10px;}
+.hero-meta .lbl-cn{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;}
+
+/* Right SAGE diagram */
+.hero-right{
+  position:relative;
+  border:1px solid var(--line-2);
+  background:linear-gradient(180deg, rgba(20,23,28,0.5), rgba(10,11,14,0.3));
+  backdrop-filter:blur(8px);
+  padding:0;aspect-ratio:1/1.15;max-height:680px;
+  display:flex;flex-direction:column;
+}
+.hero-right .top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;
+}
+.hero-right .top b{color:var(--cy);font-weight:700;}
+.hero-right .stack{flex:1;display:flex;flex-direction:column;}
+.layer{
+  flex:1;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;border-bottom:1px solid var(--line);position:relative;
+  transition:background .3s;
+}
+.layer:last-child{border-bottom:none;}
+.layer .lv{font-family:var(--font-mono);font-size:10px;color:var(--mg);letter-spacing:0.22em;width:34px;}
+.layer .ln{font-size:14px;color:rgba(255,255,255,0.8);font-weight:500;flex:1;padding:0 12px;}
+.layer .le{font-family:var(--font-mono);font-size:9px;color:var(--mg-2);letter-spacing:0.2em;}
+.layer.l4{
+  background:linear-gradient(90deg, rgba(0,193,212,0.16), rgba(0,193,212,0.02));
+  border-top:1px solid rgba(0,193,212,0.4);
+  border-bottom:1px solid rgba(0,193,212,0.4);
+  flex:1.6;
+}
+.layer.l4::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cy);}
+.layer.l4 .lv,.layer.l4 .ln{color:var(--wh);}
+.layer.l4 .lv{font-weight:700;}
+.layer.l4 .ln{font-weight:700;font-size:18px;}
+.layer.l4 .ln em{font-style:normal;color:var(--cy);font-family:var(--font-en);font-weight:700;letter-spacing:0.04em;display:block;font-size:11px;margin-top:4px;}
+.layer.l4 .le{color:var(--cy);}
+.layer:hover{background:rgba(255,255,255,0.025);}
+.layer.l4:hover{background:linear-gradient(90deg, rgba(0,193,212,0.22), rgba(0,193,212,0.05));}
+
+.hero-right .feet{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+}
+.hero-right .feet .f{
+  padding:14px 18px;border-right:1px solid var(--line);
+}
+.hero-right .feet .f:last-child{border-right:none;}
+.hero-right .feet .ft{font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--mg);}
+.hero-right .feet .fn{font-size:13px;font-weight:700;margin-top:4px;color:var(--wh);}
+.hero-right .feet .fc{font-size:11px;color:var(--cy);margin-top:2px;font-family:var(--font-mono);letter-spacing:0.05em;}
+
+/* Hero scroll cue */
+.scroll-cue{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;
+  font-family:var(--font-mono);font-size:9.5px;color:var(--mg);letter-spacing:0.32em;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-cue .ln{width:1px;height:36px;background:linear-gradient(to bottom, var(--cy), transparent);transform-origin:top;animation:cue 2s ease-in-out infinite;}
+@keyframes cue{0%,100%{transform:scaleY(0.2);}50%{transform:scaleY(1);}}
+
+/* ── Marquee ──────────────────────────────────── */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bk-1);overflow:hidden;
+  padding:18px 0;
+}
+.marquee-track{display:flex;gap:64px;animation:marquee 50s linear infinite;width:max-content;}
+.marquee-track span{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--mg);display:inline-flex;align-items:center;gap:18px;white-space:nowrap;
+}
+.marquee-track span b{color:var(--cy);font-weight:700;}
+.marquee-track span::after{content:"·";color:var(--mg-2);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── Sections ─────────────────────────────────── */
+.section{padding:120px var(--pad);position:relative;}
+.section.alt{background:var(--bk-1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.section.paper{background:var(--paper);color:var(--bk);}
+.section-inner{max-width:var(--maxw);margin:0 auto;}
+.sec-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:48px;align-items:end;margin-bottom:64px;
+}
+.sec-head .left .nx{font-family:var(--font-mono);font-size:11px;color:var(--mg);letter-spacing:0.3em;}
+.sec-head .left .nx b{color:var(--cy);font-weight:700;}
+.sec-head .left .ti{
+  font-family:var(--font-cn);font-weight:900;
+  font-size:clamp(36px, 4.6vw, 68px);line-height:1;letter-spacing:-0.025em;color:var(--wh);
+  margin-top:24px;
+}
+.sec-head .left .ti .cy{color:var(--cy);}
+.section.paper .sec-head .left .ti{color:var(--bk);}
+.section.paper .sec-head .left .nx{color:var(--mg-2);}
+.sec-head .right{font-size:15px;line-height:1.75;color:rgba(255,255,255,0.62);font-weight:300;max-width:540px;justify-self:end;}
+.section.paper .sec-head .right{color:#4C5456;}
+
+/* ── PRODUCT MATRIX ───────────────────────────── */
+.matrix{
+  display:grid;grid-template-columns:repeat(12, 1fr);
+  border:1px solid var(--line-2);
+  background:var(--bk);
+}
+.cell{
+  border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+  padding:36px 32px;display:flex;flex-direction:column;position:relative;
+  min-height:280px;
+  transition:background .3s;
+  overflow:hidden;
+}
+.cell:hover{background:var(--bk-2);}
+.cell::before{
+  content:"";position:absolute;top:0;left:0;width:0;height:2px;background:var(--cy);
+  transition:width .5s cubic-bezier(.16,1,.3,1);
+}
+.cell:hover::before{width:100%;}
+.cell.span-3{grid-column:span 3;}
+.cell.span-4{grid-column:span 4;}
+.cell.span-5{grid-column:span 5;}
+.cell.span-6{grid-column:span 6;}
+.cell.span-7{grid-column:span 7;}
+.cell.span-8{grid-column:span 8;}
+.cell.span-12{grid-column:span 12;min-height:auto;padding:22px 32px;}
+.cell.head{
+  background:var(--bk-1);
+  display:flex;flex-direction:row;justify-content:space-between;align-items:center;
+}
+.cell.head .name{
+  font-family:var(--font-en);font-size:13px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--wh);
+  display:flex;align-items:center;gap:14px;
+}
+.cell.head .name::before{content:"";width:8px;height:8px;background:var(--cy);}
+.cell.head .meta{font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;color:var(--mg);text-transform:uppercase;}
+
+.cell .kicker{
+  font-family:var(--font-mono);font-size:10px;color:var(--cy);letter-spacing:0.24em;text-transform:uppercase;margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.cell .kicker .nm{color:var(--mg);}
+.cell h3.pname{
+  font-family:var(--font-en);font-size:36px;font-weight:700;letter-spacing:-0.02em;color:var(--wh);
+  margin-bottom:6px;line-height:1;
+}
+.cell .pname-cn{font-size:13px;color:var(--mg);font-family:var(--font-cn);letter-spacing:0.04em;margin-bottom:24px;}
+.cell .pdesc{font-size:13.5px;color:rgba(255,255,255,0.66);line-height:1.75;flex:1;font-weight:300;}
+.cell .plink{
+  margin-top:28px;font-family:var(--font-en);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cy);
+  display:flex;align-items:center;gap:10px;
+}
+.cell .plink span{transition:transform .25s;}
+.cell:hover .plink span{transform:translateX(5px);}
+.cell.featured{
+  background:
+    radial-gradient(circle at 80% 100%, rgba(0,193,212,0.10), transparent 60%),
+    var(--bk-1);
+}
+.cell.featured h3.pname{font-size:42px;}
+
+.cell .featured-vis{
+  position:absolute;right:-20px;bottom:-20px;width:200px;height:200px;opacity:0.3;
+  pointer-events:none;
+}
+
+/* sub-products */
+.subgrid{display:grid;grid-template-columns:repeat(2, 1fr);gap:0;}
+.cell.sub{min-height:220px;padding:28px;}
+.cell.sub h4{font-family:var(--font-en);font-size:22px;font-weight:700;color:var(--wh);margin-bottom:4px;letter-spacing:-0.01em;}
+.cell.sub .role{font-size:11px;color:var(--cy);font-family:var(--font-mono);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:18px;}
+
+/* ── SAGE TECH ─────────────────────────────────── */
+.sage-flow{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start;
+}
+.sage-stack-big{
+  border:1px solid var(--line-2);background:var(--bk-1);
+  display:flex;flex-direction:column;
+}
+.sage-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 28px;border-bottom:1px solid var(--line);
+  position:relative;cursor:default;
+  transition:background .3s, padding .3s;
+}
+.sage-row:last-child{border-bottom:none;}
+.sage-row:hover{background:rgba(255,255,255,0.02);}
+.sage-row.l4-row{
+  background:linear-gradient(90deg, rgba(0,193,212,0.14), rgba(0,193,212,0.0));
+  border-top:1px solid rgba(0,193,212,0.4);
+  border-bottom:1px solid rgba(0,193,212,0.4);
+  padding:38px 28px;
+}
+.sage-row.l4-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cy);}
+.sage-row .lv{font-family:var(--font-mono);font-size:11px;color:var(--mg);letter-spacing:0.22em;width:42px;}
+.sage-row.l4-row .lv{color:var(--cy);font-weight:700;}
+.sage-row .info{flex:1;padding:0 24px;}
+.sage-row .info .nm{font-size:15px;color:rgba(255,255,255,0.82);font-weight:500;}
+.sage-row .info .desc{font-size:12px;color:var(--mg);margin-top:4px;}
+.sage-row.l4-row .info .nm{font-size:24px;font-weight:900;color:var(--wh);letter-spacing:-0.01em;}
+.sage-row.l4-row .info .desc{color:var(--cy);font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;margin-top:8px;}
+.sage-row .badge{
+  font-family:var(--font-mono);font-size:9.5px;color:var(--mg);letter-spacing:0.18em;
+  border:1px solid var(--line-2);padding:5px 10px;text-transform:uppercase;
+}
+.sage-row.l4-row .badge{color:var(--cy);border-color:var(--cy);}
+
+.sage-side .lede{
+  font-size:18px;line-height:1.7;color:rgba(255,255,255,0.78);font-weight:300;
+  margin-bottom:36px;
+}
+.sage-side .lede em{font-style:normal;color:var(--cy);font-weight:500;}
+.tech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);}
+.tech-card{background:var(--bk-1);padding:24px;display:flex;flex-direction:column;transition:background .3s;position:relative;min-height:160px;}
+.tech-card:hover{background:var(--bk-2);}
+.tech-card .tk{font-family:var(--font-mono);font-size:10px;color:var(--cy);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:10px;}
+.tech-card h5{font-size:18px;font-weight:700;color:var(--wh);margin-bottom:6px;letter-spacing:-0.01em;}
+.tech-card .en{font-family:var(--font-en);font-size:11px;color:var(--mg);letter-spacing:0.12em;margin-bottom:14px;}
+.tech-card p{font-size:12.5px;color:rgba(255,255,255,0.6);line-height:1.7;font-weight:300;}
+
+/* ── EXPERT CORPS PYRAMID ─────────────────────── */
+.corps{
+  display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center;
+}
+.pyramid{position:relative;width:100%;aspect-ratio:1/1;max-width:540px;margin:0 auto;}
+.pyramid svg{width:100%;height:100%;display:block;}
+.pyramid .legend{
+  position:absolute;left:0;right:0;text-align:center;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--wh);pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.pyramid .legend.t1{top:15%;}
+.pyramid .legend.t2{top:42%;}
+.pyramid .legend.t3{top:72%;}
+.pyramid .legend b{font-family:var(--font-cn);font-size:14px;letter-spacing:0;font-weight:700;color:var(--wh);}
+.pyramid .legend .num{font-family:var(--font-en);font-size:36px;font-weight:700;letter-spacing:-0.02em;color:var(--cy);line-height:1;}
+
+.corps-list{display:flex;flex-direction:column;}
+.corps-tier{
+  border-top:1px solid var(--line-2);padding:28px 0;display:grid;grid-template-columns:60px 1fr auto;gap:24px;align-items:start;
+  transition:padding .3s;cursor:default;
+}
+.corps-tier:last-child{border-bottom:1px solid var(--line-2);}
+.corps-tier:hover{padding-left:14px;}
+.corps-tier .nx{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--cy);letter-spacing:0.05em;}
+.corps-tier h4{font-size:22px;font-weight:900;color:var(--wh);margin-bottom:4px;letter-spacing:-0.01em;font-family:var(--font-cn);}
+.corps-tier .en{font-family:var(--font-en);font-size:11px;color:var(--mg);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:18px;}
+.corps-tier .roles{display:flex;flex-wrap:wrap;gap:6px;}
+.corps-tier .role-tag{
+  font-size:11.5px;color:rgba(255,255,255,0.78);
+  border:1px solid var(--line-2);padding:6px 12px;
+  font-family:var(--font-cn);
+}
+.corps-tier:hover .role-tag{border-color:var(--line-3);}
+.corps-tier .ct{font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--mg);}
+
+/* ── BIG QUOTE / MANIFESTO ────────────────────── */
+.manifest{
+  padding:140px var(--pad);background:var(--bk-1);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.manifest::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0,193,212,0.06), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(250,95,38,0.04), transparent 50%);
+}
+.manifest-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;}
+.manifest .quote{
+  font-family:var(--font-cn);font-weight:300;
+  font-size:clamp(32px, 4vw, 64px);line-height:1.25;letter-spacing:-0.02em;
+  color:rgba(255,255,255,0.92);text-wrap:balance;
+}
+.manifest .quote .cy{color:var(--cy);font-weight:700;}
+.manifest .quote .stroke{-webkit-text-stroke:1.5px var(--wh);color:transparent;font-weight:700;}
+.manifest .meta{
+  margin-top:48px;display:grid;grid-template-columns:repeat(4, 1fr);gap:32px;
+  border-top:1px solid var(--line-2);padding-top:32px;
+}
+.manifest .meta .item .lab{font-family:var(--font-mono);font-size:10px;color:var(--cy);letter-spacing:0.22em;text-transform:uppercase;}
+.manifest .meta .item .val{font-size:14px;color:rgba(255,255,255,0.85);margin-top:8px;line-height:1.5;}
+
+/* ── METRICS BAND ─────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+  background:var(--bk);
+}
+.metric{padding:64px 32px;border-right:1px solid var(--line-2);position:relative;overflow:hidden;}
+.metric:last-child{border-right:none;}
+.metric::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--cy);width:0;
+  transition:width 1s cubic-bezier(.16,1,.3,1);
+}
+.metric.in::after{width:100%;}
+.metric .num{
+  font-family:var(--font-en);font-size:clamp(56px, 7vw, 96px);font-weight:700;
+  letter-spacing:-0.04em;line-height:0.9;color:var(--wh);
+  font-variant-numeric:tabular-nums;
+  display:flex;align-items:baseline;gap:6px;
+}
+.metric .num i{font-style:normal;color:var(--cy);font-size:0.36em;letter-spacing:0;font-weight:500;}
+.metric .lab{font-family:var(--font-mono);font-size:11px;color:var(--mg);letter-spacing:0.22em;text-transform:uppercase;margin-top:20px;}
+.metric .lab-cn{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;}
+
+/* ── INDUSTRY GRID ────────────────────────────── */
+.industries{display:grid;grid-template-columns:repeat(6, 1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);}
+.industries .ind{
+  background:var(--bk-1);aspect-ratio:1.6/1;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:background .3s;cursor:default;
+}
+.industries .ind:hover{background:var(--bk-3);}
+.industries .ind .top{display:flex;justify-content:space-between;align-items:flex-start;}
+.industries .ind .nx{font-family:var(--font-mono);font-size:9.5px;color:var(--mg);letter-spacing:0.18em;}
+.industries .ind .icon{
+  width:18px;height:18px;border:1px solid var(--cy);position:relative;
+}
+.industries .ind .icon::after{content:"";position:absolute;inset:3px;background:var(--cy);opacity:0;transition:opacity .3s;}
+.industries .ind:hover .icon::after{opacity:1;}
+.industries .ind .ind-name{font-family:var(--font-cn);font-size:16px;font-weight:700;color:var(--wh);}
+.industries .ind .ind-en{font-family:var(--font-mono);font-size:10px;color:var(--mg);letter-spacing:0.18em;text-transform:uppercase;margin-top:3px;}
+
+/* ── CONSOLE (live AI workspace) ──────────────── */
+.console{
+  display:grid;grid-template-columns:1.4fr 1fr;
+  border:1px solid var(--line-2);background:var(--bk);
+  font-family:var(--font-mono);
+  position:relative;overflow:hidden;
+}
+.console::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0,193,212,0.06), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(250,95,38,0.04), transparent 50%);
+  pointer-events:none;
+}
+.console-head{
+  grid-column:1 / -1;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--line-2);
+  background:var(--bk-1);
+  font-size:10px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;
+  position:relative;z-index:1;
+}
+.console-head .lhs{display:flex;gap:14px;align-items:center;}
+.console-head .dots{display:flex;gap:6px;}
+.console-head .dots i{width:9px;height:9px;border-radius:50%;background:var(--bk-3);display:inline-block;}
+.console-head .dots i:nth-child(1){background:#FA5F26;}
+.console-head .dots i:nth-child(2){background:#FFC633;}
+.console-head .dots i:nth-child(3){background:var(--cy);}
+.console-head .rhs{display:flex;gap:18px;}
+.console-head .rhs span b{color:var(--cy);font-weight:700;}
+.console-head .live{display:inline-flex;align-items:center;gap:6px;color:var(--cy);}
+.console-head .live::before{content:"";width:7px;height:7px;background:var(--cy);border-radius:50%;animation:pulse 1.4s ease-in-out infinite;}
+
+.console-left{
+  border-right:1px solid var(--line-2);position:relative;z-index:1;
+  display:flex;flex-direction:column;
+  min-height:540px;
+}
+.console-section-h{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--line);
+  font-size:9.5px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;
+}
+.console-section-h b{color:var(--cy);font-weight:700;}
+
+/* Agent rows */
+.agents{padding:10px 0;flex:1;}
+.agent{
+  display:grid;grid-template-columns:34px 1fr 90px 28px;gap:14px;align-items:center;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-family:var(--font-en);position:relative;
+  transition:background .25s;
+}
+.agent:last-child{border-bottom:none;}
+.agent:hover{background:rgba(255,255,255,0.02);}
+.agent.active{background:linear-gradient(90deg, rgba(0,193,212,0.10), transparent 60%);}
+.agent.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cy);}
+.agent .ix{font-size:10px;color:var(--mg);letter-spacing:0.18em;}
+.agent.active .ix{color:var(--cy);}
+.agent .body{font-family:var(--font-cn);}
+.agent .body .nm{font-size:13.5px;font-weight:700;color:var(--wh);letter-spacing:-0.005em;}
+.agent .body .nm em{font-style:normal;color:var(--cy);font-family:var(--font-en);font-size:10px;letter-spacing:0.12em;margin-left:8px;font-weight:500;}
+.agent .body .task{font-size:11.5px;color:var(--mg);margin-top:3px;font-family:var(--font-cn);}
+.agent.active .body .task{color:rgba(255,255,255,0.75);}
+.agent .bar{
+  height:4px;background:var(--bk-3);position:relative;overflow:hidden;
+}
+.agent .bar i{
+  position:absolute;left:0;top:0;bottom:0;background:var(--cy);width:0;
+  transition:width .4s linear;
+}
+.agent.done .bar i{background:var(--cy-2);}
+.agent .pct{
+  font-size:10px;color:var(--mg);letter-spacing:0.05em;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.agent.done .pct{color:var(--cy);}
+.agent.queued .pct{color:var(--mg-2);}
+
+/* Right column: stream + chart */
+.console-right{display:flex;flex-direction:column;position:relative;z-index:1;}
+.stream{
+  flex:1;padding:14px 18px;overflow:hidden;
+  display:flex;flex-direction:column;gap:8px;
+  font-size:11.5px;color:rgba(255,255,255,0.72);line-height:1.55;
+  position:relative;
+  min-height:280px;max-height:320px;
+}
+.stream::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:36px;
+  background:linear-gradient(180deg, var(--bk), transparent);pointer-events:none;
+}
+.stream .ln{
+  display:grid;grid-template-columns:54px 64px 1fr;gap:12px;align-items:start;
+  font-family:var(--font-mono);font-size:11px;
+  opacity:0;animation:fadeIn .4s ease forwards;
+}
+.stream .ln .t{color:var(--mg-2);letter-spacing:0.1em;}
+.stream .ln .lvl{letter-spacing:0.16em;}
+.stream .ln .lvl.info{color:var(--cy);}
+.stream .ln .lvl.ok{color:#7EE4EE;}
+.stream .ln .lvl.warn{color:#FFC633;}
+.stream .ln .lvl.train{color:#FA5F26;}
+.stream .ln .msg{color:rgba(255,255,255,0.78);font-family:var(--font-cn);font-size:11.5px;}
+.stream .ln .msg b{color:var(--wh);font-weight:700;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+.chart-wrap{
+  border-top:1px solid var(--line-2);padding:14px 18px 18px;
+  background:var(--bk-1);
+}
+.chart-h{
+  display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;
+}
+.chart-h .l{font-size:9.5px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;}
+.chart-h .l b{color:var(--cy);font-weight:700;}
+.chart-h .v{font-family:var(--font-en);font-size:32px;font-weight:700;color:var(--wh);letter-spacing:-0.03em;line-height:1;}
+.chart-h .v i{font-style:normal;color:var(--cy);font-size:0.4em;margin-left:4px;letter-spacing:0;}
+.chart-h .v .delta{font-size:11px;color:var(--cy);font-family:var(--font-mono);margin-left:8px;letter-spacing:0.05em;}
+.chart{position:relative;height:120px;}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;}
+.chart .gridln{stroke:var(--line);stroke-width:1;}
+.chart .area{fill:url(#chartGrad);}
+.chart .line{fill:none;stroke:var(--cy);stroke-width:1.6;}
+.chart .dot{fill:var(--cy);}
+.chart .axis{font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;fill:var(--mg-2);}
+
+/* Sidekick stats below chart */
+.console-feet{
+  display:grid;grid-template-columns:repeat(3, 1fr);
+  border-top:1px solid var(--line-2);
+  grid-column:1 / -1;
+  position:relative;z-index:1;
+}
+.console-feet .f{
+  padding:18px;border-right:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.console-feet .f:last-child{border-right:none;}
+.console-feet .f .lab{font-size:9.5px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;}
+.console-feet .f .val{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--wh);letter-spacing:-0.01em;}
+.console-feet .f .val i{font-style:normal;color:var(--cy);font-size:0.7em;margin-left:3px;}
+
+@media (max-width:1100px){
+  .console{grid-template-columns:1fr;}
+  .console-left{border-right:none;border-bottom:1px solid var(--line-2);}
+  .console-feet{grid-template-columns:1fr;}
+  .console-feet .f{border-right:none;border-bottom:1px solid var(--line);}
+  .console-feet .f:last-child{border-bottom:none;}
+}
+body.light .console{background:#fff;}
+body.light .console-head{background:#F7F8FA;color:#5A5F66;}
+body.light .agent .body .nm{color:#0A0A0A;}
+body.light .agent.active{background:linear-gradient(90deg, rgba(0,193,212,0.08), transparent 60%);}
+body.light .agent .bar{background:#E8EAEC;}
+body.light .stream .ln .msg{color:rgba(10,10,10,0.78);}
+body.light .stream .ln .msg b{color:#0A0A0A;}
+body.light .stream::after{background:linear-gradient(180deg, #fff, transparent);}
+body.light .chart-wrap{background:#F7F8FA;}
+body.light .chart-h .v{color:#0A0A0A;}
+body.light .console-feet .f .val{color:#0A0A0A;}
+
+/* ── TESTIMONIALS ─────────────────────────────── */
+.voices{
+  display:grid;grid-template-columns:repeat(3, 1fr);
+  border:1px solid var(--line-2);background:var(--bk);
+}
+.voice{
+  padding:40px 32px;border-right:1px solid var(--line-2);
+  display:flex;flex-direction:column;gap:24px;position:relative;
+  transition:background .3s;
+}
+.voice:last-child{border-right:none;}
+.voice:hover{background:var(--bk-1);}
+.voice .qmark{
+  font-family:var(--font-en);font-size:64px;font-weight:700;color:var(--cy);line-height:0.6;letter-spacing:-0.05em;
+  opacity:0.85;
+}
+.voice blockquote{
+  font-family:var(--font-cn);font-size:17px;line-height:1.65;color:rgba(255,255,255,0.88);font-weight:400;
+  letter-spacing:-0.005em;flex:1;text-wrap:pretty;
+}
+.voice .person{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding-top:24px;border-top:1px solid var(--line-2);}
+.voice .avatar{
+  width:44px;height:44px;border:1px solid var(--line-3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--cy);letter-spacing:0.04em;
+  background:var(--bk-2);
+}
+.voice .who .nm{font-size:13px;color:var(--wh);font-weight:700;}
+.voice .who .ti{font-family:var(--font-mono);font-size:9.5px;color:var(--mg);letter-spacing:0.18em;text-transform:uppercase;margin-top:3px;}
+
+/* ── ROADMAP ──────────────────────────────────── */
+.roadmap{
+  position:relative;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+  padding:48px 0;
+}
+.roadmap-track{
+  display:grid;grid-template-columns:repeat(5, 1fr);position:relative;
+}
+.roadmap-track::before{
+  content:"";position:absolute;left:0;right:0;top:54px;height:1px;background:var(--line-2);
+}
+.roadmap-track::after{
+  content:"";position:absolute;left:0;top:54px;height:1px;background:linear-gradient(90deg, var(--cy), transparent);
+  width:50%;
+}
+.rmile{
+  padding:0 28px;position:relative;
+  display:flex;flex-direction:column;gap:16px;
+  border-right:1px dashed var(--line);
+}
+.rmile:last-child{border-right:none;}
+.rmile .yr{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;
+}
+.rmile .dot{
+  position:relative;width:14px;height:14px;border:1px solid var(--line-3);
+  background:var(--bk);z-index:2;
+}
+.rmile.done .dot{background:var(--cy);border-color:var(--cy);}
+.rmile.now .dot{
+  background:var(--cy);border-color:var(--cy);
+  box-shadow:0 0 0 4px rgba(0,193,212,0.20), 0 0 24px rgba(0,193,212,0.6);
+}
+.rmile.now .dot::after{
+  content:"";position:absolute;inset:-6px;border:1px solid var(--cy);
+  animation:rpulse 1.8s ease-in-out infinite;
+}
+@keyframes rpulse{0%,100%{transform:scale(1);opacity:0.6;}50%{transform:scale(1.4);opacity:0;}}
+.rmile h5{font-family:var(--font-cn);font-size:16px;font-weight:700;color:var(--wh);letter-spacing:-0.01em;}
+.rmile.now h5{color:var(--cy);}
+.rmile p{font-size:12.5px;color:rgba(255,255,255,0.55);line-height:1.65;font-weight:300;}
+.rmile .tag{
+  align-self:flex-start;font-family:var(--font-mono);font-size:9px;letter-spacing:0.22em;
+  text-transform:uppercase;padding:3px 8px;border:1px solid var(--line-2);color:var(--mg);
+}
+.rmile.done .tag{color:var(--cy);border-color:var(--cy);}
+.rmile.now .tag{background:var(--cy);color:var(--bk);border-color:var(--cy);}
+
+/* ── RESEARCH ─────────────────────────────────── */
+.research{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line-2);
+}
+.research-left{
+  padding:56px 48px;border-right:1px solid var(--line-2);
+  background:linear-gradient(180deg, var(--bk-1), var(--bk));
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.research-left::after{
+  content:"";position:absolute;right:-80px;bottom:-80px;width:300px;height:300px;
+  background:radial-gradient(circle, rgba(0,193,212,0.18), transparent 60%);
+  pointer-events:none;
+}
+.research-left .ek{font-family:var(--font-mono);font-size:10px;letter-spacing:0.24em;color:var(--cy);text-transform:uppercase;margin-bottom:24px;}
+.research-left h3{
+  font-family:var(--font-cn);font-weight:900;
+  font-size:clamp(28px, 3.4vw, 48px);line-height:1.1;letter-spacing:-0.02em;color:var(--wh);
+  margin-bottom:20px;text-wrap:balance;
+}
+.research-left p{font-size:14.5px;color:rgba(255,255,255,0.6);line-height:1.7;max-width:480px;font-weight:300;}
+.research-left .stats{display:flex;gap:48px;margin-top:32px;}
+.research-left .stats .s .n{font-family:var(--font-en);font-size:36px;font-weight:700;color:var(--cy);letter-spacing:-0.03em;line-height:1;}
+.research-left .stats .s .l{font-family:var(--font-mono);font-size:9.5px;color:var(--mg);letter-spacing:0.2em;margin-top:8px;text-transform:uppercase;}
+.research-right{display:flex;flex-direction:column;}
+.paper{
+  padding:24px 32px;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:50px 1fr auto;gap:18px;align-items:center;
+  cursor:pointer;transition:background .3s;
+  position:relative;
+}
+.paper:last-child{border-bottom:none;}
+.paper:hover{background:var(--bk-1);}
+.paper .nx{font-family:var(--font-mono);font-size:11px;color:var(--cy);letter-spacing:0.18em;}
+.paper .info .ti{font-size:14.5px;font-weight:700;color:var(--wh);letter-spacing:-0.005em;line-height:1.4;}
+.paper .info .meta{font-family:var(--font-mono);font-size:9.5px;color:var(--mg);letter-spacing:0.18em;text-transform:uppercase;margin-top:6px;}
+.paper .arr{color:var(--mg);transition:color .25s, transform .25s;font-family:var(--font-en);}
+.paper:hover .arr{color:var(--cy);transform:translateX(4px);}
+
+@media (max-width:1100px){
+  .voices{grid-template-columns:1fr;}
+  .voice{border-right:none;border-bottom:1px solid var(--line-2);}
+  .voice:last-child{border-bottom:none;}
+  .roadmap-track{grid-template-columns:1fr 1fr;}
+  .rmile{border-bottom:1px dashed var(--line);padding:20px 28px;}
+  .roadmap-track::before,.roadmap-track::after{display:none;}
+  .research{grid-template-columns:1fr;}
+  .research-left{border-right:none;border-bottom:1px solid var(--line-2);padding:40px 28px;}
+}
+@media (max-width:720px){
+  .roadmap-track{grid-template-columns:1fr;}
+}
+body.light .voices{background:#fff;}
+body.light .voice:hover{background:#F7F8FA;}
+body.light .voice blockquote{color:rgba(10,10,10,0.88);}
+body.light .voice .who .nm{color:#0A0A0A;}
+body.light .voice .avatar{background:#F0F2F4;}
+body.light .research-left{background:linear-gradient(180deg, #F7F8FA, #fff);}
+body.light .research-left h3{color:#0A0A0A;}
+body.light .research-left p{color:#4C5456;}
+body.light .paper:hover{background:#F7F8FA;}
+body.light .paper .info .ti{color:#0A0A0A;}
+body.light .rmile h5{color:#0A0A0A;}
+body.light .rmile.now h5{color:var(--cy);}
+
+/* ── NEWS ─────────────────────────────────────── */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.news article{
+  border-top:1px solid var(--line-2);padding-top:24px;cursor:pointer;
+  transition:border-color .25s;
+}
+.news article:hover{border-color:var(--cy);}
+.news .nm{font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;color:var(--cy);text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;}
+.news .nm .cat{color:var(--mg);}
+.news h4{font-family:var(--font-cn);font-size:20px;font-weight:700;color:var(--wh);line-height:1.35;margin-bottom:14px;letter-spacing:-0.01em;}
+.news article:hover h4{color:var(--cy);}
+.news p{font-size:13px;color:var(--mg);line-height:1.7;}
+
+/* ── CTA ──────────────────────────────────────── */
+.cta-band{
+  padding:140px var(--pad);position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(0,193,212,0.10), transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(250,95,38,0.05), transparent 50%),
+    var(--bk);
+  border-top:1px solid var(--line);
+}
+.cta-rule{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg, transparent, var(--cy), transparent);}
+.cta-inner{max-width:var(--maxw);margin:0 auto;text-align:center;position:relative;z-index:2;}
+.cta-inner .ey{color:var(--cy);justify-content:center;}
+.cta-inner h2{
+  font-family:var(--font-cn);font-weight:900;
+  font-size:clamp(36px,6vw,84px);line-height:1.05;letter-spacing:-0.03em;color:var(--wh);
+  margin:24px 0 28px;
+}
+.cta-inner h2 .cy{color:var(--cy);}
+.cta-inner p{max-width:560px;margin:0 auto 40px;font-size:16px;color:rgba(255,255,255,0.65);line-height:1.7;}
+.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+/* ── FOOTER ───────────────────────────────────── */
+.footer{padding:96px var(--pad) 48px;background:var(--bk);border-top:1px solid var(--line);}
+.footer-inner{max-width:var(--maxw);margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;padding-bottom:64px;border-bottom:1px solid var(--line);}
+.footer-brand .logo svg{height:28px;}
+.footer-brand p{color:var(--mg);font-size:13px;line-height:1.7;max-width:340px;margin-top:24px;font-weight:300;}
+.footer-brand .offices{margin-top:24px;display:flex;flex-direction:column;gap:6px;font-family:var(--font-mono);font-size:10px;color:var(--mg);letter-spacing:0.18em;text-transform:uppercase;}
+.footer-brand .offices b{color:var(--wh);font-weight:700;margin-right:8px;}
+.footer-col h5{font-family:var(--font-mono);font-size:11px;color:var(--mg);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:22px;font-weight:700;}
+.footer-col a{display:block;padding:5px 0;font-size:13px;color:rgba(255,255,255,0.6);transition:color .2s;}
+.footer-col a:hover{color:var(--cy);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;padding-top:32px;
+  font-family:var(--font-mono);font-size:10px;color:var(--mg);letter-spacing:0.2em;text-transform:uppercase;
+}
+.footer-bottom .legal{display:flex;gap:32px;}
+.footer-bottom .legal a:hover{color:var(--cy);}
+
+/* ── REVEAL ──────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* ── TWEAKS PANEL ─────────────────────────────── */
+.tweaks{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  background:rgba(14,16,20,0.95);backdrop-filter:blur(16px);
+  border:1px solid var(--line-3);width:280px;padding:18px;
+  font-family:var(--font-en);font-size:12px;
+  display:none;color:var(--wh);
+}
+.tweaks.on{display:block;}
+.tweaks-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;color:var(--mg);text-transform:uppercase;margin-bottom:18px;}
+.tweaks-h .x{cursor:pointer;color:var(--mg);font-size:14px;}
+.tweaks-h .x:hover{color:var(--wh);}
+.tweaks-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line-2);}
+.tweaks-row:first-of-type{border-top:none;}
+.tweaks-row label{font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:0.04em;}
+.tweaks-row .opts{display:flex;gap:4px;}
+.tweaks-row .opts button{
+  background:transparent;border:1px solid var(--line-2);color:rgba(255,255,255,0.65);
+  font-family:var(--font-mono);font-size:10px;padding:4px 10px;cursor:pointer;letter-spacing:0.1em;
+  transition:all .2s;
+}
+.tweaks-row .opts button:hover{color:var(--wh);border-color:var(--line-3);}
+.tweaks-row .opts button.on{background:var(--cy);color:var(--bk);border-color:var(--cy);}
+.tweaks-row .swatches{display:flex;gap:5px;}
+.tweaks-row .swatches button{width:20px;height:20px;border:1px solid var(--line-2);padding:0;cursor:pointer;}
+.tweaks-row .swatches button.on{outline:1px solid var(--wh);outline-offset:2px;}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width:1100px){
+  .hero-inner{grid-template-columns:1fr;gap:48px;}
+  .hero-right{max-width:520px;aspect-ratio:1/1;}
+  .sec-head{grid-template-columns:1fr;gap:24px;}
+  .sec-head .right{justify-self:start;}
+  .sage-flow{grid-template-columns:1fr;gap:48px;}
+  .corps{grid-template-columns:1fr;gap:48px;}
+  .industries{grid-template-columns:repeat(3,1fr);}
+  .news{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px;}
+  .nav-links{display:none;}
+}
+@media (max-width:720px){
+  .hero-meta{grid-template-columns:repeat(2, 1fr);gap:24px;}
+  .hero-meta .m{border-right:none;}
+  .matrix{grid-template-columns:1fr;}
+  .cell.span-3,.cell.span-4,.cell.span-5,.cell.span-6,.cell.span-7,.cell.span-8,.cell.span-12{grid-column:span 1;}
+  .tech-grid{grid-template-columns:1fr;}
+  .metrics{grid-template-columns:1fr 1fr;}
+  .metric:nth-child(2n){border-right:none;}
+  .industries{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr;}
+  .hero-rail-top .right{display:none;}
+  .manifest .meta{grid-template-columns:1fr 1fr;}
+}
+
+/* ── LIGHT THEME ──────────────────────────────── */
+body.light{
+  --bk:#FFFFFF; --bk-1:#F7F8FA; --bk-2:#F0F2F4; --bk-3:#E8EAEC; --bk-4:#DCE0E4;
+  --wh:#0A0A0A;
+  --mg:#5A5F66; --mg-2:#9AA0A6;
+  --line: rgba(10,10,10,0.07);
+  --line-2: rgba(10,10,10,0.10);
+  --line-3: rgba(10,10,10,0.18);
+}
+body.light .hero{background:#FAFBFC;}
+body.light .hero-grid{
+  background-image:
+    linear-gradient(to right, rgba(10,10,10,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10,10,10,0.04) 1px, transparent 1px);
+}
+body.light .nav{background:rgba(255,255,255,0.7);}
+body.light .nav.solid{background:rgba(255,255,255,0.96);}
+body.light .marquee{background:#F0F2F4;}
+body.light .section.alt{background:#F7F8FA;}
+body.light .footer{background:#0A0A0A;color:#fff;}
+body.light .footer-brand p,body.light .footer-col a{color:rgba(255,255,255,0.6);}
+body.light .footer-brand .offices b{color:#fff;}
+body.light .footer-col h5{color:rgba(255,255,255,0.5);}
+body.light .manifest{background:#F7F8FA;}
+body.light .manifest .quote{color:rgba(10,10,10,0.92);}
+body.light .manifest .quote .stroke{-webkit-text-stroke:1.5px var(--bk);}
+body.light .manifest .meta .item .val{color:rgba(10,10,10,0.85);}
+body.light .industries .ind{background:#fff;}
+body.light .industries .ind:hover{background:#F7F8FA;}
+body.light .matrix{background:#fff;}
+body.light .cell.head{background:#F7F8FA;}
+body.light .cell.featured{background:radial-gradient(circle at 80% 100%, rgba(0,193,212,0.08), transparent 60%), #F7F8FA;}
+body.light .cell:hover{background:#F7F8FA;}
+body.light .sage-stack-big{background:#F7F8FA;}
+body.light .sage-row.l4-row .info .nm{color:#0A0A0A;}
+body.light .sage-row .info .nm{color:rgba(10,10,10,0.82);}
+body.light .news article:hover h4{color:var(--cy);}
+body.light .tech-card{background:#F7F8FA;}
+body.light .tech-card:hover{background:#F0F2F4;}
+body.light .tech-card h5{color:#0A0A0A;}
+body.light .corps-tier .role-tag{color:rgba(10,10,10,0.78);}
+body.light .corps-tier h4{color:#0A0A0A;}
+body.light .cell h3.pname{color:#0A0A0A;}
+body.light .cell.sub h4{color:#0A0A0A;}
+body.light .cell.head .name{color:#0A0A0A;}
+body.light .cta-band{background:radial-gradient(circle at 20% 50%, rgba(0,193,212,0.12), transparent 50%),radial-gradient(circle at 80% 50%, rgba(250,95,38,0.06), transparent 50%),#F7F8FA;}
+body.light .cta-inner h2{color:#0A0A0A;}
+body.light .cta-inner p{color:#4C5456;}
+body.light .hero-h1{color:#0A0A0A;}
+body.light .hero-h1 .stroke{-webkit-text-stroke:1.5px #0A0A0A;}
+body.light .hero-sub{color:rgba(10,10,10,0.7);}
+body.light .hero-meta .num{color:#0A0A0A;}
+body.light .hero-meta .lbl-cn{color:rgba(10,10,10,0.5);}
+body.light .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(247,248,250,0.4));}
+body.light .layer .ln{color:rgba(10,10,10,0.8);}
+body.light .layer.l4 .ln,body.light .layer.l4 .lv{color:#0A0A0A;}
+body.light .hero-right .feet .fn{color:#0A0A0A;}
+body.light .sec-head .left .ti{color:#0A0A0A;}
+body.light .sec-head .right{color:#4C5456;}
+body.light .news h4{color:#0A0A0A;}
+body.light .pyramid .legend, body.light .pyramid .legend b{color:#0A0A0A;}
+
+/* ── ACCENT VARIANTS (driven by data attribute) ── */
+body[data-acc="orange"]{--cy:#FA5F26;--cy-2:#FFA98A;--cy-dim:#B23A0F;}
+body[data-acc="violet"]{--cy:#7C3AED;--cy-2:#C7B0FF;--cy-dim:#5B21B6;}
+body[data-acc="lime"]{--cy:#A6F40C;--cy-2:#D7FF7A;--cy-dim:#6E9F00;}
+</style>
+</head>
+<body>
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "dark",
+  "accent": "cyan",
+  "heroVariant": "grid"
+}/*EDITMODE-END*/;
+</script>
+
+<!-- NAV -->
+<nav class="nav" id="nav" data-screen-label="Nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg viewBox="0 0 482 155" fill="none" aria-label="Frontis">
+        <circle cx="94.6" cy="77.3" r="66.2" transform="rotate(180 94.6 77.3)" stroke="currentColor" stroke-width="4.27"/>
+        <path d="M159.5 87.8c0 7.5-1.7 13.1-4.9 20.1-3.2 6.9-7.9 13.2-13.9 18.5-5.9 5.3-13 9.5-20.7 12.4-7.8 2.9-16.1 4.4-24.5 4.4-8.4 0-16.7-1.5-24.5-4.4-7.8-2.9-14.8-7.1-20.8-12.4C44.3 121.1 39.6 114.8 36.4 107.9 33.2 101 31.5 95.3 31.5 87.8h64h64Z" fill="currentColor"/>
+        <line x1="9.9" y1="92.3" x2="179.6" y2="92.3" stroke="#00C1D4" stroke-width="12.8"/>
+        <text x="225" y="80" fill="currentColor" font-family="Space Grotesk" font-size="48" font-weight="700" letter-spacing="-1">FRONTIS</text>
+      </svg>
+      <span class="zh">衔远科技</span>
+    </a>
+    <div class="nav-links">
+      <a href="#products"><span class="num">01</span> 产品矩阵</a>
+      <a href="#tech"><span class="num">02</span> 核心技术</a>
+      <a href="#corps"><span class="num">03</span> 专家军团</a>
+      <a href="#cases"><span class="num">04</span> 行业实践</a>
+      <a href="#news"><span class="num">05</span> 动态</a>
+      <a href="#about"><span class="num">06</span> 公司</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch"><span class="on">中</span><span>EN</span></div>
+      <a href="#cta" class="btn btn-sm">申请试用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero" data-screen-label="01 Hero">
+  <div class="hero-grid"></div>
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-rail-top">
+    <span class="pill">SAGE · L4 TRANSFORMATION LAYER · LIVE</span>
+    <div class="right">
+      <span>FRONTIS · <b>SERIES A</b></span>
+      <span>BEIJING · SHANGHAI · XIAMEN</span>
+      <span>EST. <b>2021</b></span>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow eyebrow">通专融合 · 重新定义专家AI</div>
+
+      <h1 class="hero-h1">
+        <span class="row"><span>让企业进入</span></span>
+        <span class="row"><span class="cy">AI 自动驾驶</span></span>
+        <span class="row"><span class="stroke">时代。</span></span>
+      </h1>
+      <div class="hero-en">The L4 Transformation Layer for Expert AI</div>
+      <p class="hero-sub">Frontis 衔远科技以自研 SAGE 通专融合架构，占据 AI 产业 L4 转化层，将基础大模型工业化生产为可持续进化的企业专家 AI。</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn">探索 Frontis OS <span class="arr">→</span></a>
+        <a href="#cta" class="btn btn-ghost">申请试用</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="m"><div class="num"><span data-count="30">0</span><i>+</i></div><div class="lbl">Industry Cases</div><div class="lbl-cn">行业落地</div></div>
+        <div class="m"><div class="num"><span data-count="50">0</span><i>M ¥</i></div><div class="lbl">ARR 2026</div><div class="lbl-cn">年化合同</div></div>
+        <div class="m"><div class="num">L4<i>层</i></div><div class="lbl">Transformation</div><div class="lbl-cn">通专融合</div></div>
+        <div class="m"><div class="num"><span data-count="10">0</span><i>+</i></div><div class="lbl">Expert Roles</div><div class="lbl-cn">AI 专家</div></div>
+      </div>
+    </div>
+
+    <!-- SAGE diagram -->
+    <aside class="hero-right" aria-label="SAGE 架构图示">
+      <div class="top">
+        <span>FIG.01 / SAGE STACK</span>
+        <span><b>L4</b> · TRANSFORMATION</span>
+      </div>
+      <div class="stack">
+        <div class="layer"><span class="lv">L5</span><span class="ln">垂直应用</span><span class="le">APPS</span></div>
+        <div class="layer l4">
+          <span class="lv">L4</span>
+          <span class="ln">SAGE 通专融合<em>SYNERGISTIC ARCHITECTURE FOR GENERALIZED EXPERTISE</em></span>
+          <span class="le">FRONTIS</span>
+        </div>
+        <div class="layer"><span class="lv">L3</span><span class="ln">基础大模型</span><span class="le">FOUNDATION</span></div>
+        <div class="layer"><span class="lv">L2</span><span class="ln">算法框架</span><span class="le">FRAMEWORK</span></div>
+        <div class="layer"><span class="lv">L1</span><span class="ln">算力 · 数据</span><span class="le">INFRASTRUCTURE</span></div>
+      </div>
+      <div class="feet">
+        <div class="f"><div class="ft">META AGENT</div><div class="fn">元智能体</div><div class="fc">Multi-agent orchestration</div></div>
+        <div class="f"><div class="ft">TTRL · RL</div><div class="fn">持续强化学习</div><div class="fc">Test-Time evolution</div></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <span class="ln"></span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><b>L4</b> 转化层</span>
+    <span>通专融合 General-Specialist Fusion</span>
+    <span><b>SAGE</b> Architecture</span>
+    <span>Meta Agent</span>
+    <span><b>TTRL</b> Test-Time RL</span>
+    <span>Full-Stack RL</span>
+    <span>Frontis OS · 大观平台</span>
+    <span>Leadeep · 决策层</span>
+    <span>Syngents · 执行层</span>
+    <span><b>30+</b> 行业落地</span>
+    <!-- duplicate -->
+    <span><b>L4</b> 转化层</span>
+    <span>通专融合 General-Specialist Fusion</span>
+    <span><b>SAGE</b> Architecture</span>
+    <span>Meta Agent</span>
+    <span><b>TTRL</b> Test-Time RL</span>
+    <span>Full-Stack RL</span>
+    <span>Frontis OS · 大观平台</span>
+    <span>Leadeep · 决策层</span>
+    <span>Syngents · 执行层</span>
+    <span><b>30+</b> 行业落地</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products" data-screen-label="02 Products">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>02</b> · 产品矩阵 / PRODUCT MATRIX</div>
+        <h2 class="ti">一个平台，<br>一支 <span class="cy">AI 专家军团</span>。</h2>
+      </div>
+      <div class="right">从数据底座到协同创新，Frontis OS 为企业提供从原料到生产线、再到协作工作空间的完整专家 AI 生产能力。</div>
+    </div>
+
+    <div class="matrix reveal">
+      <div class="cell head span-12">
+        <div class="name">Frontis OS · 大观平台</div>
+        <div class="meta">Enterprise AI Production Platform · v4.2</div>
+      </div>
+
+      <div class="cell span-4">
+        <div class="kicker"><span class="nm">01</span> · 数据底座</div>
+        <h3 class="pname">Matrix</h3>
+        <div class="pname-cn">FRONTIS MATRIX · 标准化数据底座</div>
+        <div class="pdesc">标准化数据连接器与行业知识图谱。统一接入企业异构数据，沉淀专业领域知识为可计算资产，为专家 AI 训练提供高质量燃料。</div>
+        <div class="plink">了解 Matrix <span>→</span></div>
+      </div>
+
+      <div class="cell span-4">
+        <div class="kicker"><span class="nm">02</span> · 生产引擎</div>
+        <h3 class="pname">Dynamics</h3>
+        <div class="pname-cn">FRONTIS DYNAMICS · 工业化生产工具链</div>
+        <div class="pdesc">从语料治理到 RL 全栈训练、再到部署与持续进化的全生命周期工具链。让企业自有 AI 专家具备生产线级别的可控性与可扩展性。</div>
+        <div class="plink">了解 Dynamics <span>→</span></div>
+      </div>
+
+      <div class="cell span-4 featured">
+        <div class="kicker" style="color:var(--or)"><span class="nm">03</span> · 协同创新</div>
+        <h3 class="pname">CIP</h3>
+        <div class="pname-cn">协同创新平台 · COLLABORATIVE INNOVATION PLATFORM</div>
+        <div class="pdesc">企业级 AI 专家工作空间，由 Leadeep 决策层与 Syngents 执行层共同组成，让 AI 专家与员工真正肩并肩协作。</div>
+        <div class="plink">了解 CIP <span>→</span></div>
+        <svg class="featured-vis" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="40" stroke="#00C1D4" stroke-width="1"/>
+          <circle cx="100" cy="100" r="70" stroke="#00C1D4" stroke-width="1" opacity="0.5"/>
+          <circle cx="100" cy="100" r="100" stroke="#00C1D4" stroke-width="1" opacity="0.2"/>
+          <circle cx="100" cy="100" r="6" fill="#00C1D4"/>
+        </svg>
+      </div>
+
+      <div class="cell sub span-6">
+        <div class="kicker"><span class="nm">CIP</span> · 决策层</div>
+        <h4>Leadeep</h4>
+        <div class="role">领导者 AI 副驾驶</div>
+        <div class="pdesc">CEO Coach、CFO Coach、战略顾问、市场情报官—— 面向高管的 AI 专家，提供战略诊断、竞争分析、资源决策的实时副驾驶。</div>
+      </div>
+
+      <div class="cell sub span-6" style="border-right:none;">
+        <div class="kicker"><span class="nm">CIP</span> · 执行层</div>
+        <h4>Syngents</h4>
+        <div class="role">员工 AI 协作者</div>
+        <div class="pdesc">研发、营销、供应链、HR、培训 —— 10+ AI 专家角色与员工肩并肩工作，在业务一线持续交付高价值产出。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section alt" id="tech" data-screen-label="03 Technology">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>03</b> · 核心技术 / CORE TECHNOLOGY</div>
+        <h2 class="ti"><span class="cy">SAGE</span> 架构<br>L4 通专融合转化层。</h2>
+      </div>
+      <div class="right">SAGE — <em>Synergistic Architecture for Generalized Expertise</em>。将通用大模型的能力与垂直领域的专业知识进行工业化融合，形成可持续进化的企业专家 AI。</div>
+    </div>
+
+    <div class="sage-flow">
+      <div class="sage-stack-big reveal">
+        <div class="sage-row">
+          <span class="lv">L5</span>
+          <div class="info"><div class="nm">垂直应用</div><div class="desc">企业自研 / 三方应用层</div></div>
+          <div class="badge">APPS</div>
+        </div>
+        <div class="sage-row l4-row">
+          <span class="lv">L4</span>
+          <div class="info"><div class="nm">SAGE 通专融合</div><div class="desc">FRONTIS · TRANSFORMATION LAYER</div></div>
+          <div class="badge">FRONTIS</div>
+        </div>
+        <div class="sage-row">
+          <span class="lv">L3</span>
+          <div class="info"><div class="nm">基础大模型</div><div class="desc">通用能力 / Foundation Models</div></div>
+          <div class="badge">FOUNDATION</div>
+        </div>
+        <div class="sage-row">
+          <span class="lv">L2</span>
+          <div class="info"><div class="nm">算法框架</div><div class="desc">训练 / 推理 / 评测框架</div></div>
+          <div class="badge">FRAMEWORK</div>
+        </div>
+        <div class="sage-row">
+          <span class="lv">L1</span>
+          <div class="info"><div class="nm">算力与数据基础设施</div><div class="desc">Compute · Storage · Data</div></div>
+          <div class="badge">INFRA</div>
+        </div>
+      </div>
+
+      <div class="sage-side reveal">
+        <p class="lede">基础模型只解决"通"的问题，企业需要的是<em>"专"的能力</em>。SAGE 在 L4 层把通用智能转化为可控、可进化、可治理的<em>专家智能</em>，让 AI 真正进入企业生产现场。</p>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tk">01 · META AGENT</div>
+            <h5>元智能体</h5>
+            <div class="en">Multi-agent orchestration</div>
+            <p>统一调度多角色专家 AI，自主任务分解、跨角色协作、结果监督。让一支 AI 团队可控运转。</p>
+          </div>
+          <div class="tech-card">
+            <div class="tk">02 · TTRL</div>
+            <h5>持续强化学习</h5>
+            <div class="en">Test-Time RL · 在线进化</div>
+            <p>专家 AI 在实际应用中持续接收反馈、自我优化，形成可衡量的能力曲线。</p>
+          </div>
+          <div class="tech-card">
+            <div class="tk">03 · FULL-STACK RL</div>
+            <h5>全栈 RL 训练</h5>
+            <div class="en">SFT · RLHF · TTRL pipeline</div>
+            <p>从监督微调到偏好学习再到测试时强化学习的完整链路，工业化生产任意行业的专家模型。</p>
+          </div>
+          <div class="tech-card">
+            <div class="tk">04 · KNOWLEDGE</div>
+            <h5>行业知识图谱</h5>
+            <div class="en">Domain knowledge graph</div>
+            <p>与 Matrix 联动，沉淀企业专业知识为结构化资产，让 AI 在业务语境内做出专家级判断。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPS PYRAMID -->
+<section class="section" id="corps" data-screen-label="04 Expert Corps">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>04</b> · AI 专家军团 / AI EXPERT CORPS</div>
+        <h2 class="ti">3 层体系 · <span class="cy">10+</span> 专家<br>覆盖战略 · 场景 · 管理。</h2>
+      </div>
+      <div class="right">不是单一 Copilot，而是一支可编排的 AI 专家团队。从 CEO 决策到一线执行，每个角色都具备独立的领域能力与可衡量的产出。</div>
+    </div>
+
+    <div class="corps reveal">
+      <div class="pyramid">
+        <svg viewBox="0 0 540 540" fill="none">
+          <defs>
+            <linearGradient id="gp1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00C1D4" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#00C1D4" stop-opacity="0.18"/>
+            </linearGradient>
+            <linearGradient id="gp2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00C1D4" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#00C1D4" stop-opacity="0.10"/>
+            </linearGradient>
+            <linearGradient id="gp3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FA5F26" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#FA5F26" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+          <!-- Tier 1 (top, narrow) -->
+          <polygon points="270,80 360,200 180,200" fill="url(#gp1)" stroke="#00C1D4" stroke-width="1.4"/>
+          <!-- Tier 2 (mid) -->
+          <polygon points="180,210 360,210 410,330 130,330" fill="url(#gp2)" stroke="#00C1D4" stroke-width="1.4" stroke-opacity="0.6"/>
+          <!-- Tier 3 (base) -->
+          <polygon points="130,340 410,340 470,460 70,460" fill="url(#gp3)" stroke="#FA5F26" stroke-width="1.4" stroke-opacity="0.6"/>
+
+          <!-- decorative dots on sides -->
+          <g fill="#8C8C8C" opacity="0.5">
+            <circle cx="40" cy="80" r="1.5"/><circle cx="40" cy="100" r="1.5"/><circle cx="40" cy="120" r="1.5"/>
+            <circle cx="500" cy="420" r="1.5"/><circle cx="500" cy="440" r="1.5"/><circle cx="500" cy="460" r="1.5"/>
+          </g>
+          <line x1="0" y1="490" x2="540" y2="490" stroke="rgba(255,255,255,0.1)"/>
+          <text x="20" y="510" font-family="Space Mono" font-size="9" letter-spacing="2" fill="#8C8C8C">FIG.02 / EXPERT CORPS PYRAMID</text>
+          <text x="450" y="510" font-family="Space Mono" font-size="9" letter-spacing="2" fill="#00C1D4">10+</text>
+        </svg>
+        <div class="legend t1">
+          <div class="num">04</div>
+          <b>战略层</b>
+          <span>STRATEGY</span>
+        </div>
+        <div class="legend t2">
+          <div class="num">06</div>
+          <b>场景层</b>
+          <span>SCENE</span>
+        </div>
+        <div class="legend t3">
+          <div class="num">04</div>
+          <b>管理层</b>
+          <span>MANAGEMENT</span>
+        </div>
+      </div>
+
+      <div class="corps-list">
+        <div class="corps-tier">
+          <div class="nx">T1</div>
+          <div>
+            <h4>战略专家 · 决策层</h4>
+            <div class="en">STRATEGY EXPERTS · TOP TIER</div>
+            <div class="roles">
+              <span class="role-tag">CEO Coach</span>
+              <span class="role-tag">CFO Coach</span>
+              <span class="role-tag">竞争情报</span>
+              <span class="role-tag">增长策略</span>
+            </div>
+          </div>
+          <div class="ct">04</div>
+        </div>
+        <div class="corps-tier">
+          <div class="nx">T2</div>
+          <div>
+            <h4>高价值场景专家 · 业务层</h4>
+            <div class="en">SCENE EXPERTS · MID TIER</div>
+            <div class="roles">
+              <span class="role-tag">市场分析师</span>
+              <span class="role-tag">研发创新</span>
+              <span class="role-tag">生产规划</span>
+              <span class="role-tag">供应链</span>
+              <span class="role-tag">商品企划</span>
+              <span class="role-tag">渠道运营</span>
+            </div>
+          </div>
+          <div class="ct">06</div>
+        </div>
+        <div class="corps-tier">
+          <div class="nx">T3</div>
+          <div>
+            <h4>管理专家 · 职能层</h4>
+            <div class="en">MANAGEMENT EXPERTS · BASE TIER</div>
+            <div class="roles">
+              <span class="role-tag">HR 专家</span>
+              <span class="role-tag">培训教练</span>
+              <span class="role-tag">销售教练</span>
+              <span class="role-tag">运营专家</span>
+            </div>
+          </div>
+          <div class="ct">04</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFEST QUOTE -->
+<section class="manifest" data-screen-label="Manifesto">
+  <div class="manifest-inner reveal">
+    <div class="eyebrow" style="margin-bottom:36px;">MANIFESTO · 我们相信</div>
+    <p class="quote">基础模型只是<span class="stroke">起点</span>。<br>真正的产业变革，<br>发生在 <span class="cy">L4 转化层</span> ——<br>把通用智能<br>变成<span class="cy">可持续进化的专家</span>。</p>
+    <div class="meta">
+      <div class="item"><div class="lab">Founded</div><div class="val">2021 · Beijing</div></div>
+      <div class="item"><div class="lab">Stage</div><div class="val">Series A · 2026</div></div>
+      <div class="item"><div class="lab">Mission</div><div class="val">让每家企业拥有自己的 AI 专家军团</div></div>
+      <div class="item"><div class="lab">Position</div><div class="val">L4 通专融合转化层</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section" style="padding:0;" data-screen-label="Metrics">
+  <div class="metrics" id="metrics">
+    <div class="metric"><div class="num"><span data-count="30">0</span><i>+</i></div><div class="lab">Industry Cases</div><div class="lab-cn">行业落地案例</div></div>
+    <div class="metric"><div class="num"><span data-count="50">0</span><i>M ¥</i></div><div class="lab">ARR 2026</div><div class="lab-cn">年化合同收入</div></div>
+    <div class="metric"><div class="num"><span data-count="10">0</span><i>+</i></div><div class="lab">Expert Roles</div><div class="lab-cn">AI 专家角色</div></div>
+    <div class="metric"><div class="num"><span data-count="3">0</span><i>城</i></div><div class="lab">Offices</div><div class="lab-cn">北京 上海 厦门</div></div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section alt" id="cases" data-screen-label="05 Industries">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>05</b> · 行业实践 / INDUSTRY DEPLOYMENTS</div>
+        <h2 class="ti">在 <span class="cy">12+ 行业</span><br>落地的专家 AI。</h2>
+      </div>
+      <div class="right">从快消到制造，从金融到能源，Frontis OS 已在多个行业产线建立可衡量的 AI 专家产能。客户 Logo 根据保密协议隐去。</div>
+    </div>
+
+    <div class="industries reveal">
+      <div class="ind"><div class="top"><div class="nx">01</div><div class="icon"></div></div><div><div class="ind-name">快消零售</div><div class="ind-en">FMCG · RETAIL</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">02</div><div class="icon"></div></div><div><div class="ind-name">智能制造</div><div class="ind-en">MANUFACTURING</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">03</div><div class="icon"></div></div><div><div class="ind-name">金融服务</div><div class="ind-en">FINANCIAL SERVICES</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">04</div><div class="icon"></div></div><div><div class="ind-name">能源化工</div><div class="ind-en">ENERGY · CHEMICALS</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">05</div><div class="icon"></div></div><div><div class="ind-name">医疗健康</div><div class="ind-en">HEALTHCARE</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">06</div><div class="icon"></div></div><div><div class="ind-name">汽车出行</div><div class="ind-en">AUTO · MOBILITY</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">07</div><div class="icon"></div></div><div><div class="ind-name">物流供应</div><div class="ind-en">LOGISTICS</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">08</div><div class="icon"></div></div><div><div class="ind-name">数字政务</div><div class="ind-en">GOVERNMENT</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">09</div><div class="icon"></div></div><div><div class="ind-name">消费电子</div><div class="ind-en">CONSUMER ELECTRONICS</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">10</div><div class="icon"></div></div><div><div class="ind-name">地产物业</div><div class="ind-en">REAL ESTATE</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">11</div><div class="icon"></div></div><div><div class="ind-name">教育培训</div><div class="ind-en">EDUCATION</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">12</div><div class="icon"></div></div><div><div class="ind-name">媒体内容</div><div class="ind-en">MEDIA</div></div></div>
+    </div>
+    <p class="mono" style="margin-top:32px;">CLIENT LOGOS ANONYMIZED UNDER NDA · 客户 LOGO 根据保密协议隐去</p>
+  </div>
+</section>
+
+<!-- CONSOLE · live AI workspace -->
+<section class="section" id="console-sec" data-screen-label="Console">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>05.5</b> · 实景 / FRONTIS CONSOLE</div>
+        <h2 class="ti">看见 AI 专家<br>正在 <span class="cy">为你工作</span>。</h2>
+      </div>
+      <div class="right">下方为 Frontis OS 控制台模拟实景：Meta Agent 实时调度多角色 AI 专家、流式生成产出，TTRL 在后台对模型做持续微调。所有数字与日志为脱敏演示数据。</div>
+    </div>
+
+    <div class="console reveal" id="console">
+      <div class="console-head">
+        <div class="lhs">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span>FRONTIS OS · WORKSPACE / DEMO-2026.04</span>
+        </div>
+        <div class="rhs">
+          <span>META AGENT · <b>v4.2</b></span>
+          <span>SAGE L4</span>
+          <span class="live">LIVE</span>
+        </div>
+      </div>
+
+      <div class="console-left">
+        <div class="console-section-h"><span><b>10</b> EXPERT AGENTS · DISPATCHED</span><span id="console-time">00:00:00</span></div>
+        <div class="agents" id="agents">
+          <!-- agents injected by JS -->
+        </div>
+      </div>
+
+      <div class="console-right">
+        <div class="console-section-h"><span><b>STREAM</b> · ORCHESTRATION LOG</span><span id="throughput">0 OPS/S</span></div>
+        <div class="stream" id="stream"></div>
+        <div class="chart-wrap">
+          <div class="chart-h">
+            <div class="l"><b>TTRL</b> · TASK SUCCESS RATE / 24H</div>
+            <div class="v"><span id="ttrl-val">87.4</span><i>%</i><span class="delta" id="ttrl-delta">▲ 0.0</span></div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00C1D4" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#00C1D4" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line class="gridln" x1="0" y1="30" x2="360" y2="30"/>
+              <line class="gridln" x1="0" y1="60" x2="360" y2="60"/>
+              <line class="gridln" x1="0" y1="90" x2="360" y2="90"/>
+              <path id="chart-area" class="area" d=""/>
+              <path id="chart-line" class="line" d=""/>
+              <circle id="chart-dot" class="dot" cx="0" cy="0" r="3"/>
+              <text class="axis" x="4" y="114">0H</text>
+              <text class="axis" x="170" y="114">12H</text>
+              <text class="axis" x="332" y="114">24H</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="console-feet">
+        <div class="f"><span class="lab">Tasks Today</span><span class="val" id="f-tasks">0</span></div>
+        <div class="f"><span class="lab">Avg Latency</span><span class="val" id="f-lat">0.0<i>s</i></span></div>
+        <div class="f"><span class="lab">Active Experts</span><span class="val" id="f-active">0<i>/10</i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="voices" data-screen-label="Voices">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>06</b> · 客户之声 / VOICES</div>
+        <h2 class="ti">来自一线的<br><span class="cy">真实判断</span>。</h2>
+      </div>
+      <div class="right">CIO、首席增长官与一线业务负责人，对 Frontis OS 在自家产线上的反馈。署名以化名呈现，原始评价已获授权。</div>
+    </div>
+    <div class="voices reveal">
+      <div class="voice">
+        <div class="qmark">"</div>
+        <blockquote>第一次看到 AI 不是停留在 Demo，而是真的进了我们的供应链系统、按周迭代。Frontis 是把"专家"两个字当生产指标来做的团队。</blockquote>
+        <div class="person">
+          <div class="avatar">LZ</div>
+          <div class="who"><div class="nm">L. Zhao</div><div class="ti">CIO · 头部快消集团</div></div>
+        </div>
+      </div>
+      <div class="voice">
+        <div class="qmark">"</div>
+        <blockquote>SAGE 架构带来的不是又一个 Copilot，而是一支可调度的 AI 团队。我们最在意的是它的可控性和可衡量产出 —— 这两点 Frontis 给得很足。</blockquote>
+        <div class="person">
+          <div class="avatar">WH</div>
+          <div class="who"><div class="nm">W. Han</div><div class="ti">VP TECH · 上市制造企业</div></div>
+        </div>
+      </div>
+      <div class="voice">
+        <div class="qmark">"</div>
+        <blockquote>从 PoC 到上线只用了 6 周。更重要的是模型在我们业务语境内会持续变好 —— 这是我们以前买"AI 项目"从没体验过的东西。</blockquote>
+        <div class="person">
+          <div class="avatar">CY</div>
+          <div class="who"><div class="nm">C. Yu</div><div class="ti">CHIEF GROWTH OFFICER · 新消费品牌</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section alt" id="roadmap" data-screen-label="Roadmap">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>07</b> · 路线图 / ROADMAP</div>
+        <h2 class="ti">从奠基到 <span class="cy">L4 转化层</span>。</h2>
+      </div>
+      <div class="right">五年时间，把"通专融合"从一个研究命题，做成一条工业级产线。下一站，是把专家 AI 变成产业默认基础设施。</div>
+    </div>
+    <div class="roadmap reveal">
+      <div class="roadmap-track">
+        <div class="rmile done">
+          <span class="yr">2021 · Q3</span>
+          <span class="dot"></span>
+          <span class="tag">FOUNDED</span>
+          <h5>北京成立</h5>
+          <p>Frontis 衔远科技于北京中关村创立，明确"专家 AI 工业化"长期路线。</p>
+        </div>
+        <div class="rmile done">
+          <span class="yr">2023 · Q2</span>
+          <span class="dot"></span>
+          <span class="tag">SAGE V1</span>
+          <h5>SAGE 架构 v1</h5>
+          <p>首个版本通专融合架构落地，跑通"基础模型 → 专家模型"的工业化链路。</p>
+        </div>
+        <div class="rmile done">
+          <span class="yr">2024 · Q4</span>
+          <span class="dot"></span>
+          <span class="tag">FRONTIS OS</span>
+          <h5>Frontis OS 大观平台</h5>
+          <p>Matrix · Dynamics · CIP 三大产品组合形态确立，进入快消、制造行业产线。</p>
+        </div>
+        <div class="rmile now">
+          <span class="yr">2026 · NOW</span>
+          <span class="dot"></span>
+          <span class="tag">LIVE</span>
+          <h5>Meta Agent 上线</h5>
+          <p>OS v4.2 引入元智能体多角色协同，10+ AI 专家可被统一编排，A 轮融资完成。</p>
+        </div>
+        <div class="rmile">
+          <span class="yr">2027</span>
+          <span class="dot"></span>
+          <span class="tag">NEXT</span>
+          <h5>专家 AI 产业基座</h5>
+          <p>覆盖 50+ 行业、200+ 角色的专家 AI 库，让企业的 AI 转型成为开箱即用的能力。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section" id="research" data-screen-label="Research">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>08</b> · 衔远研究院 / FRONTIS RESEARCH</div>
+        <h2 class="ti">把研究<br>变成<span class="cy">产线能力</span>。</h2>
+      </div>
+      <div class="right">SAGE、TTRL、Meta Agent 与全栈 RL —— 我们的工作首先是研究问题，然后才是产品。下方是近期可公开的论文与白皮书。</div>
+    </div>
+    <div class="research reveal">
+      <div class="research-left">
+        <div>
+          <div class="ek">FRONTIS RESEARCH · 研究院</div>
+          <h3>把通专融合<br>做成可工程化的<span class="cy">基础学科</span>。</h3>
+          <p>一支由顶级高校博士与产业专家共同组成的研究队伍，覆盖大模型架构、强化学习、多智能体系统、行业知识工程四个方向，每年定向开放白皮书与开源工具。</p>
+        </div>
+        <div class="stats">
+          <div class="s"><div class="n">28</div><div class="l">Papers / Reports</div></div>
+          <div class="s"><div class="n">07</div><div class="l">Open-source Tools</div></div>
+          <div class="s"><div class="n">12</div><div class="l">Top-tier Conf.</div></div>
+        </div>
+      </div>
+      <div class="research-right">
+        <a class="paper">
+          <span class="nx">P-01</span>
+          <div class="info">
+            <div class="ti">SAGE：面向企业产线的通专融合架构</div>
+            <div class="meta">2026 · 04 · ARCHITECTURE</div>
+          </div>
+          <span class="arr">↗</span>
+        </a>
+        <a class="paper">
+          <span class="nx">P-02</span>
+          <div class="info">
+            <div class="ti">TTRL：Test-Time 强化学习的工业化路径</div>
+            <div class="meta">2026 · 03 · REINFORCEMENT LEARNING</div>
+          </div>
+          <span class="arr">↗</span>
+        </a>
+        <a class="paper">
+          <span class="nx">P-03</span>
+          <div class="info">
+            <div class="ti">Meta Agent：多角色 AI 专家的可编排协作</div>
+            <div class="meta">2026 · 02 · MULTI-AGENT</div>
+          </div>
+          <span class="arr">↗</span>
+        </a>
+        <a class="paper">
+          <span class="nx">P-04</span>
+          <div class="info">
+            <div class="ti">行业知识图谱在专家 AI 训练中的角色</div>
+            <div class="meta">2025 · 11 · KNOWLEDGE</div>
+          </div>
+          <span class="arr">↗</span>
+        </a>
+        <a class="paper">
+          <span class="nx">WP</span>
+          <div class="info">
+            <div class="ti">Frontis 企业 AI 转型白皮书 2026</div>
+            <div class="meta">2026 · 01 · WHITEPAPER · 限定下载</div>
+          </div>
+          <span class="arr">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section" id="news" data-screen-label="06 News">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div class="left">
+        <div class="nx"><b>09</b> · 最新动态 / NEWS &amp; INSIGHTS</div>
+        <h2 class="ti">News &amp; Insights</h2>
+      </div>
+      <div class="right" style="display:flex;align-items:flex-end;justify-content:flex-end;">
+        <a href="#" class="mono cy">VIEW ALL ↗</a>
+      </div>
+    </div>
+    <div class="news reveal">
+      <article>
+        <div class="nm"><span>2026 · 04 · 18</span><span class="cat">FUNDING</span></div>
+        <h4>衔远科技完成 A 轮融资，加速专家 AI 工业化落地</h4>
+        <p>本轮融资将用于 SAGE 架构迭代、AI 专家军团扩展，及北京 / 上海双研发中心建设。</p>
+      </article>
+      <article>
+        <div class="nm"><span>2026 · 04 · 02</span><span class="cat">PRODUCT</span></div>
+        <h4>Frontis OS v4.2 发布，支持跨角色 Meta Agent 协作</h4>
+        <p>新版本引入 Meta Agent 多智能体协同框架，AI 专家之间可自主任务分配与结果监督。</p>
+      </article>
+      <article>
+        <div class="nm"><span>2026 · 03 · 27</span><span class="cat">RESEARCH</span></div>
+        <h4>TTRL：Test-Time 强化学习的工业化路径</h4>
+        <p>研究院发布最新技术报告，阐述专家 AI 在应用中持续进化的工程实现。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="cta" data-screen-label="10 CTA">
+  <div class="cta-rule"></div>
+  <div class="cta-inner reveal">
+    <div class="eyebrow ey">REQUEST DEMO · 申请试用</div>
+    <h2>让企业进入<br><span class="cy">AI 自动驾驶</span> 时代。</h2>
+    <p>面向企业领导者、技术负责人与生态伙伴，30 天内完成首个专家 AI 角色的产线部署。</p>
+    <div class="cta-btns">
+      <a href="#" class="btn">申请试用 Frontis OS <span class="arr">→</span></a>
+      <a href="#products" class="btn btn-ghost">查看完整产品</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="about">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="color:var(--cy);">
+          <svg viewBox="0 0 482 155" fill="none" style="height:30px;">
+            <circle cx="94.6" cy="77.3" r="66.2" transform="rotate(180 94.6 77.3)" stroke="white" stroke-width="4.27"/>
+            <path d="M159.5 87.8c0 7.5-1.7 13.1-4.9 20.1-3.2 6.9-7.9 13.2-13.9 18.5-5.9 5.3-13 9.5-20.7 12.4-7.8 2.9-16.1 4.4-24.5 4.4-8.4 0-16.7-1.5-24.5-4.4-7.8-2.9-14.8-7.1-20.8-12.4C44.3 121.1 39.6 114.8 36.4 107.9 33.2 101 31.5 95.3 31.5 87.8h64h64Z" fill="white"/>
+            <line x1="9.9" y1="92.3" x2="179.6" y2="92.3" stroke="#00C1D4" stroke-width="12.8"/>
+            <text x="225" y="80" fill="white" font-family="Space Grotesk" font-size="48" font-weight="700" letter-spacing="-1">FRONTIS</text>
+          </svg>
+        </div>
+        <p>衔远科技 — 让企业进入 AI 自动驾驶时代。占据 L4 转化层，把通用大模型工业化生产为可持续进化的企业专家 AI。</p>
+        <div class="offices">
+          <span><b>BJ</b> 北京 · 海淀区中关村 · 总部</span>
+          <span><b>SH</b> 上海 · 张江科学城 · 研发</span>
+          <span><b>XM</b> 厦门 · 软件园三期 · 研发</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <a href="#">Frontis OS</a>
+        <a href="#">Frontis Matrix</a>
+        <a href="#">Frontis Dynamics</a>
+        <a href="#">CIP · Leadeep</a>
+        <a href="#">CIP · Syngents</a>
+      </div>
+      <div class="footer-col">
+        <h5>Technology</h5>
+        <a href="#">SAGE Architecture</a>
+        <a href="#">Meta Agent</a>
+        <a href="#">TTRL Research</a>
+        <a href="#">Whitepaper</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">关于衔远</a>
+        <a href="#">Careers</a>
+        <a href="#">News</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="#">contact@xianyuan.ai</a>
+        <a href="#">公众号 · 衔远科技</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub Research</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FRONTIS · 衔远科技 · ALL RIGHTS RESERVED</span>
+      <div class="legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <span class="mono cy">v4.2 · BUILD 2026.04</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div class="tweaks" id="tweaks">
+  <div class="tweaks-h">
+    <span>Tweaks</span>
+    <span class="x" id="tweaks-x">×</span>
+  </div>
+  <div class="tweaks-row">
+    <label>Theme</label>
+    <div class="opts" data-key="theme">
+      <button data-v="dark" class="on">Dark</button>
+      <button data-v="light">Light</button>
+    </div>
+  </div>
+  <div class="tweaks-row">
+    <label>Accent</label>
+    <div class="swatches" data-key="accent">
+      <button data-v="cyan" class="on" style="background:#00C1D4"></button>
+      <button data-v="orange" style="background:#FA5F26"></button>
+      <button data-v="violet" style="background:#7C3AED"></button>
+      <button data-v="lime" style="background:#A6F40C"></button>
+    </div>
+  </div>
+  <div class="tweaks-row">
+    <label>Hero BG</label>
+    <div class="opts" data-key="heroVariant">
+      <button data-v="stack" class="on">Stack</button>
+      <button data-v="net">Net</button>
+      <button data-v="grid">Grid</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Reveal on scroll ────────────────────────────
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.15});
+  els.forEach(el=>io.observe(el));
+
+  // metrics line animation
+  const metrics = document.querySelectorAll('#metrics .metric');
+  const mio = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); mio.unobserve(e.target);} });
+  },{threshold:0.4});
+  metrics.forEach((m,i)=>{ m.style.transitionDelay = (i*0.12)+'s'; mio.observe(m); });
+})();
+
+// ── Number counters ─────────────────────────────
+(function(){
+  const targets = document.querySelectorAll('[data-count]');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const end = parseInt(el.dataset.count,10);
+      const dur = 1400;
+      const t0 = performance.now();
+      function step(t){
+        const k = Math.min(1, (t-t0)/dur);
+        const eased = 1 - Math.pow(1-k, 3);
+        el.textContent = Math.round(eased*end);
+        if(k<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      io.unobserve(el);
+    });
+  },{threshold:0.4});
+  targets.forEach(t=>io.observe(t));
+})();
+
+// ── Nav solidify on scroll ──────────────────────
+(function(){
+  const nav = document.getElementById('nav');
+  const onScroll = ()=>{ nav.classList.toggle('solid', window.scrollY > 60); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+
+// ── Hero canvas (3 variants) ────────────────────
+const heroCanvas = (function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W=0,H=0,DPR=Math.min(devicePixelRatio||1,2);
+  let mode = 'stack';
+  let raf=null, last=0;
+  let particles=[]; // for net/grid mode
+  let lines=[];     // for stack mode
+
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W*DPR; canvas.height = H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    rebuild();
+  }
+  window.addEventListener('resize', resize);
+
+  function rebuild(){
+    if(mode==='net'){
+      const n = Math.floor(Math.min(110, W*H*0.00009));
+      particles = Array.from({length:n}, ()=>({
+        x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-0.5)*0.18, vy:(Math.random()-0.5)*0.18,
+        r:Math.random()*1.2+0.4
+      }));
+    } else if(mode==='grid'){
+      // procedural lines, no objects needed
+    } else { // stack: drifting horizontal data lines
+      const n = 18;
+      lines = Array.from({length:n},(_,i)=>({
+        y: 60 + i*((H-120)/n) + Math.random()*8,
+        speed: 8 + Math.random()*22,
+        len: 80 + Math.random()*180,
+        x: -200 - Math.random()*W*0.5,
+        op: 0.06 + Math.random()*0.18
+      }));
+    }
+  }
+
+  function tick(now){
+    const dt = Math.min(0.05, (now-last)/1000); last = now;
+    ctx.clearRect(0,0,W,H);
+
+    if(mode==='stack'){
+      // soft cyan glow
+      const g = ctx.createRadialGradient(W*0.5, H*0.45, 0, W*0.5, H*0.45, Math.max(W,H)*0.55);
+      g.addColorStop(0,'rgba(0,193,212,0.06)');
+      g.addColorStop(1,'rgba(0,193,212,0)');
+      ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+      ctx.lineWidth = 1;
+      for(const ln of lines){
+        ln.x += ln.speed * dt * 60;
+        if(ln.x > W+200) ln.x = -ln.len - Math.random()*200;
+        const grad = ctx.createLinearGradient(ln.x, ln.y, ln.x+ln.len, ln.y);
+        grad.addColorStop(0,'rgba(0,193,212,0)');
+        grad.addColorStop(0.5,`rgba(126,228,238,${ln.op})`);
+        grad.addColorStop(1,'rgba(0,193,212,0)');
+        ctx.strokeStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(ln.x, ln.y);
+        ctx.lineTo(ln.x+ln.len, ln.y);
+        ctx.stroke();
+      }
+    } else if(mode==='net'){
+      for(let i=0;i<particles.length;i++){
+        const a = particles[i];
+        a.x += a.vx*60*dt; a.y += a.vy*60*dt;
+        if(a.x<0||a.x>W) a.vx*=-1;
+        if(a.y<0||a.y>H) a.vy*=-1;
+        for(let j=i+1;j<particles.length;j++){
+          const b = particles[j];
+          const dx=a.x-b.x, dy=a.y-b.y;
+          const d2 = dx*dx+dy*dy;
+          if(d2 < 24000){
+            const al = (1 - Math.sqrt(d2)/155) * 0.18;
+            ctx.strokeStyle = `rgba(0,193,212,${al})`;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(126,228,238,0.65)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI*2); ctx.fill();
+      }
+    } else if(mode==='grid'){
+      // animated grid sweep
+      const t = now*0.0006;
+      const step = 60;
+      ctx.strokeStyle = 'rgba(0,193,212,0.12)';
+      ctx.lineWidth = 1;
+      for(let x=0;x<W;x+=step){
+        ctx.globalAlpha = 0.4 + 0.6*Math.abs(Math.sin(t + x*0.01));
+        ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
+      }
+      for(let y=0;y<H;y+=step){
+        ctx.globalAlpha = 0.4 + 0.6*Math.abs(Math.cos(t + y*0.012));
+        ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start(m){
+    mode = m;
+    rebuild();
+    if(!raf){ last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  resize();
+  start('stack');
+  return { setMode: m => { mode = m; rebuild(); } };
+})();
+
+// ── Console live simulator ──────────────────────
+(function(){
+  const wrap = document.getElementById('console');
+  if(!wrap) return;
+  const agentsEl = document.getElementById('agents');
+  const streamEl = document.getElementById('stream');
+  const ttrlEl = document.getElementById('ttrl-val');
+  const ttrlDelta = document.getElementById('ttrl-delta');
+  const tput = document.getElementById('throughput');
+  const tt = document.getElementById('console-time');
+  const fT = document.getElementById('f-tasks');
+  const fL = document.getElementById('f-lat');
+  const fA = document.getElementById('f-active');
+  const lineP = document.getElementById('chart-line');
+  const areaP = document.getElementById('chart-area');
+  const dotEl = document.getElementById('chart-dot');
+
+  const AGENTS = [
+    {id:'01', code:'CEO COACH',  cn:'CEO 副驾驶',     task:'诊断 Q2 战略风险敞口'},
+    {id:'02', code:'CFO COACH',  cn:'CFO 副驾驶',     task:'生成 12 个月现金流情景'},
+    {id:'03', code:'INTEL',      cn:'竞争情报官',     task:'监测竞品价格策略变动'},
+    {id:'04', code:'GROWTH',     cn:'增长策略师',     task:'优化 7 条投放渠道 ROI'},
+    {id:'05', code:'R&D',        cn:'研发创新专家',   task:'扫描 1,284 篇近期专利'},
+    {id:'06', code:'SUPPLY',     cn:'供应链规划师',   task:'求解多工厂排产 NP 问题'},
+    {id:'07', code:'PLANNER',    cn:'商品企划',       task:'生成下季度 SKU 组合'},
+    {id:'08', code:'CHANNEL',    cn:'渠道运营专家',   task:'分析 38 家门店周表现'},
+    {id:'09', code:'HR',         cn:'人才专家',       task:'匹配 12 个高级岗位画像'},
+    {id:'10', code:'COACH',      cn:'销售教练',       task:'回放 24 通客户对话评分'}
+  ];
+
+  // Inject agents
+  AGENTS.forEach((a,i)=>{
+    const row = document.createElement('div');
+    row.className = 'agent queued';
+    row.dataset.idx = i;
+    row.innerHTML = `
+      <span class="ix">${a.id}</span>
+      <div class="body">
+        <div class="nm">${a.cn}<em>${a.code}</em></div>
+        <div class="task">${a.task}</div>
+      </div>
+      <div class="bar"><i></i></div>
+      <span class="pct">QUEUED</span>
+    `;
+    agentsEl.appendChild(row);
+  });
+
+  // ── Simulation state ──
+  const rows = [...agentsEl.querySelectorAll('.agent')];
+  const progress = AGENTS.map(()=>0);   // 0..100, then "done" briefly, then reset
+  const status = AGENTS.map(()=>'queued'); // queued | active | done
+  let tasksDone = 0;
+
+  // TTRL chart (start with seeded curve)
+  const N = 60;
+  let chart = Array.from({length:N}, (_,i)=>{
+    return 78 + Math.sin(i*0.18)*3.2 + (i/N)*7 + (Math.random()-0.5)*0.6;
+  });
+
+  function updateChart(){
+    const w = 360, h = 120, pad = 4;
+    const min = 70, max = 95;
+    const stepX = (w - pad*2) / (N-1);
+    const ys = chart.map(v => h - pad - ((v-min)/(max-min))*(h - pad*2));
+    const xs = chart.map((_,i)=> pad + i*stepX);
+    let d = `M ${xs[0].toFixed(1)} ${ys[0].toFixed(1)}`;
+    for(let i=1;i<N;i++){
+      const cx = (xs[i-1] + xs[i]) / 2;
+      d += ` Q ${cx.toFixed(1)} ${ys[i-1].toFixed(1)} ${xs[i].toFixed(1)} ${ys[i].toFixed(1)}`;
+    }
+    lineP.setAttribute('d', d);
+    areaP.setAttribute('d', `${d} L ${xs[N-1].toFixed(1)} ${h} L ${xs[0].toFixed(1)} ${h} Z`);
+    dotEl.setAttribute('cx', xs[N-1]);
+    dotEl.setAttribute('cy', ys[N-1]);
+  }
+
+  // Stream
+  const STREAM_MAX = 6;
+  function pad2(n){return n<10?'0'+n:n;}
+  function nowStr(){
+    const d = new Date(); return pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());
+  }
+  function pushStream(lvl, msg){
+    const el = document.createElement('div');
+    el.className = 'ln';
+    el.innerHTML = `<span class="t">${nowStr()}</span><span class="lvl ${lvl}">${lvl.toUpperCase()}</span><span class="msg">${msg}</span>`;
+    streamEl.appendChild(el);
+    while(streamEl.children.length > STREAM_MAX) streamEl.removeChild(streamEl.firstChild);
+  }
+  // Pre-seed
+  pushStream('info', '<b>Meta Agent</b> 启动 · 调度 10 个专家角色');
+  pushStream('info', 'SAGE L4 Transformation Layer · ready');
+  pushStream('train', '<b>TTRL</b> · 后台增量微调启动 · batch=128');
+
+  const STREAM_MSGS = {
+    start: i => `<b>${AGENTS[i].cn}</b> 接收任务 · ${AGENTS[i].task}`,
+    done:  i => `<b>${AGENTS[i].cn}</b> 任务完成 · 产出已写入 Workspace`,
+    handoff: (i,j) => `Meta Agent · 将上下文从 <b>${AGENTS[i].cn}</b> 移交至 <b>${AGENTS[j].cn}</b>`,
+    train: () => 'TTRL · 收到一条偏好反馈 · 模型局部更新',
+    warn:  () => '检测到知识图谱缓存过期 · 自动刷新 Matrix 节点'
+  };
+
+  // Schedule loop
+  let ticks = 0, t0 = Date.now();
+  function tick(){
+    ticks++;
+
+    // count active
+    let activeCount = 0;
+    progress.forEach((p,i)=>{ if(status[i]==='active') activeCount++; });
+
+    // start new agents to keep ~3 active
+    while(activeCount < 3){
+      const queued = status.map((s,i)=>s==='queued'?i:-1).filter(i=>i>=0);
+      if(queued.length===0) break;
+      const i = queued[Math.floor(Math.random()*queued.length)];
+      status[i] = 'active';
+      progress[i] = 0;
+      rows[i].classList.remove('queued','done');
+      rows[i].classList.add('active');
+      rows[i].querySelector('.pct').textContent = '0%';
+      pushStream('info', STREAM_MSGS.start(i));
+      activeCount++;
+    }
+
+    // advance active progress
+    progress.forEach((p,i)=>{
+      if(status[i]!=='active') return;
+      const speed = 1.6 + Math.random()*3.2;
+      progress[i] = Math.min(100, p + speed);
+      const pct = Math.round(progress[i]);
+      rows[i].querySelector('.bar i').style.width = pct + '%';
+      rows[i].querySelector('.pct').textContent = pct + '%';
+      if(progress[i] >= 100){
+        status[i] = 'done';
+        rows[i].classList.remove('active');
+        rows[i].classList.add('done');
+        rows[i].querySelector('.pct').textContent = 'DONE';
+        tasksDone++;
+        pushStream('ok', STREAM_MSGS.done(i));
+        // chance: handoff event to a random queued
+        const queued = status.map((s,k)=>s==='queued'?k:-1).filter(k=>k>=0);
+        if(queued.length && Math.random()<0.5){
+          const j = queued[Math.floor(Math.random()*queued.length)];
+          pushStream('info', STREAM_MSGS.handoff(i,j));
+        }
+      }
+    });
+
+    // recycle: if all done, reset all to queued
+    if(status.every(s=>s==='done')){
+      setTimeout(()=>{
+        status.forEach((_,i)=>{
+          status[i]='queued';
+          progress[i]=0;
+          rows[i].classList.remove('done','active');
+          rows[i].classList.add('queued');
+          rows[i].querySelector('.bar i').style.width = '0%';
+          rows[i].querySelector('.pct').textContent='QUEUED';
+        });
+        pushStream('info', '<b>Meta Agent</b> · 任务队列已重新装载');
+      }, 1200);
+    }
+
+    // train / warn occasionally
+    if(ticks % 14 === 0) pushStream('train', STREAM_MSGS.train());
+    if(ticks % 33 === 0) pushStream('warn', STREAM_MSGS.warn());
+
+    // update TTRL chart smoothly
+    if(ticks % 3 === 0){
+      const last = chart[chart.length-1];
+      const drift = (Math.random()-0.45) * 0.6;
+      let next = last + drift + 0.025; // slight upward bias (learning)
+      next = Math.max(72, Math.min(94, next));
+      chart.push(next); chart.shift();
+      updateChart();
+      const display = next;
+      ttrlEl.textContent = display.toFixed(1);
+      const d = (display - chart[0]);
+      ttrlDelta.textContent = (d>=0?'▲ ':'▼ ') + Math.abs(d).toFixed(1);
+      ttrlDelta.style.color = d>=0 ? 'var(--cy)' : '#FA5F26';
+    }
+
+    // metric chrome
+    const elapsed = Math.floor((Date.now()-t0)/1000);
+    tt.textContent = pad2(Math.floor(elapsed/3600)) + ':' + pad2(Math.floor((elapsed%3600)/60)) + ':' + pad2(elapsed%60);
+    tput.textContent = (8 + (Math.sin(ticks*0.2)+1)*5).toFixed(1).replace(/\.0$/,'') + ' OPS/S';
+    fT.textContent = (1280 + tasksDone*7).toLocaleString();
+    fL.innerHTML = (0.8 + Math.sin(ticks*0.15)*0.25).toFixed(2) + '<i>s</i>';
+    fA.innerHTML = activeCount + '<i>/10</i>';
+  }
+
+  updateChart();
+
+  // Only run when visible to save CPU
+  let running = false, raf = null;
+  function start(){ if(running) return; running = true; loop(); }
+  function stop(){ running = false; }
+  let last = 0;
+  function loop(t){
+    if(!running) return;
+    if(!last || t-last > 320){ tick(); last = t; }
+    raf = requestAnimationFrame(loop);
+  }
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=> e.isIntersecting ? start() : stop());
+  },{threshold:0.15});
+  io.observe(wrap);
+})();
+
+// ── Tweaks panel + edit-mode protocol ───────────
+(function(){
+  const panel = document.getElementById('tweaks');
+  const closeBtn = document.getElementById('tweaks-x');
+  let state = Object.assign({theme:'dark',accent:'cyan',heroVariant:'stack'}, window.TWEAK_DEFAULTS||TWEAK_DEFAULTS);
+
+  function apply(){
+    document.body.classList.toggle('light', state.theme==='light');
+    document.body.dataset.acc = state.accent;
+    heroCanvas.setMode(state.heroVariant);
+    panel.querySelectorAll('[data-key]').forEach(group=>{
+      const key = group.dataset.key;
+      group.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===state[key]));
+    });
+  }
+  apply();
+
+  panel.querySelectorAll('[data-key]').forEach(group=>{
+    const key = group.dataset.key;
+    group.querySelectorAll('button').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        state[key] = b.dataset.v;
+        apply();
+        try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits:{[key]: state[key]}}, '*'); }catch(e){}
+      });
+    });
+  });
+
+  // Edit mode protocol
+  window.addEventListener('message', e=>{
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.classList.add('on'); }
+    if(d.type === '__deactivate_edit_mode'){ panel.classList.remove('on'); }
+  });
+  closeBtn.addEventListener('click', ()=>{
+    panel.classList.remove('on');
+    try{ window.parent.postMessage({type:'__edit_mode_dismissed'}, '*'); }catch(e){}
+  });
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+</body>
+</html>
