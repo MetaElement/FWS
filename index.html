@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frontis · 衔远科技 — 通专融合 · 重新定义专家AI</title>
+<title>Frontis · 衔远科技 — <span data-i18n><span data-i18n><span data-i18n><span data-i18n>通专融合 · 重新定义专家AI</span></span></span></span></title>
 <link rel="preload" href="fonts/SourceHanSansCN-Heavy.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fonts/SourceHanSansCN-Bold.otf" as="font" type="font/otf" crossorigin>
 <style>
@@ -27,9 +27,9 @@
   --font-en:'Space Grotesk','Helvetica Neue',system-ui,sans-serif;
   --font-cn:'Source Han Sans CN','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
   --font-mono:'Space Mono','SF Mono','Consolas',monospace;
-  --pad: clamp(20px, 4vw, 56px);
-  --maxw: 1440px;
-  --nav-h: 68px;
+  --pad: clamp(20px, 3vw, 64px);
+  --maxw: 100%;
+  --nav-h: 76px;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -63,27 +63,47 @@ img,svg{display:block;max-width:100%;}
 }
 .nav.solid{background:rgba(5,6,8,0.92);}
 .nav-inner{max-width:var(--maxw);width:100%;margin:0 auto;display:flex;align-items:center;gap:32px;}
-.nav-logo{display:flex;align-items:center;gap:14px;}
+.nav-logo{display:flex;align-items:center;gap:14px;margin-right:auto;}
+.nav-logo img{height:38px;width:auto;display:block;transition:opacity .25s;}
+.nav-logo:hover img{opacity:0.85;}
 .nav-logo svg{height:22px;width:auto;}
 .nav-logo .zh{font-family:var(--font-cn);font-size:11px;color:var(--mg);letter-spacing:0.28em;padding-left:14px;border-left:1px solid var(--line-2);}
-.nav-links{display:flex;gap:0;flex:1;justify-content:center;}
+
+.nav-links{display:flex;gap:0;align-items:center;}
 .nav-links a{
-  padding:0 18px;height:var(--nav-h);display:flex;align-items:center;gap:8px;
-  font-size:13px;color:rgba(255,255,255,0.70);
-  letter-spacing:0.02em;
-  transition:color .2s;position:relative;
+  padding:0 22px;height:var(--nav-h);display:flex;align-items:center;
+  font-family:var(--font-cn);font-size:13.5px;font-weight:500;
+  color:rgba(255,255,255,0.72);
+  letter-spacing:0.04em;
+  transition:color .25s;position:relative;cursor:pointer;
+}
+.nav-links a::before{
+  content:"";position:absolute;left:50%;right:50%;bottom:22px;height:1px;
+  background:var(--cy);
+  transition:left .35s cubic-bezier(0.22,0.61,0.36,1), right .35s cubic-bezier(0.22,0.61,0.36,1);
 }
 .nav-links a:hover{color:var(--wh);}
+.nav-links a:hover::before{left:22px;right:22px;}
 .nav-links a.active{color:var(--wh);}
-.nav-links a.active::after{content:"";position:absolute;bottom:-1px;left:18px;right:18px;height:1px;background:var(--cy);}
-.nav-links a .num{font-family:var(--font-mono);font-size:9px;color:var(--cy);letter-spacing:0.2em;}
-.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-links a.active::before{left:22px;right:22px;background:var(--cy);}
+.nav-links a .dot{
+  display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--cy);
+  margin-right:10px;opacity:0;transform:scale(0.4);
+  transition:opacity .3s, transform .3s;
+}
+.nav-links a:hover .dot,
+.nav-links a.active .dot{opacity:1;transform:scale(1);}
+
+.nav-right{display:flex;align-items:center;gap:18px;}
 .lang-switch{
   display:flex;align-items:center;gap:0;border:1px solid var(--line-3);
   font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;
 }
 .lang-switch span{padding:6px 10px;color:var(--mg);cursor:pointer;}
 .lang-switch span.on{background:var(--wh);color:var(--bk);}
+body[data-lang="en"] .zh-only{display:none !important;}
+body[data-lang="zh"] .en-only{display:none !important;}
+body[data-lang="en"] .en-only{display:inline !important;}
 .btn{
   display:inline-flex;align-items:center;gap:10px;padding:13px 22px;
   font-family:var(--font-en);font-size:12.5px;font-weight:600;
@@ -138,8 +158,8 @@ img,svg{display:block;max-width:100%;}
 .hero-inner{
   position:relative;z-index:2;
   max-width:var(--maxw);margin:0 auto;width:100%;
-  display:grid;grid-template-columns:minmax(0,1fr) 420px;
-  gap:64px;align-items:center;min-height:calc(100vh - var(--nav-h) - 128px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(380px, 480px);
+  gap:clamp(40px, 5vw, 96px);align-items:center;min-height:calc(100vh - var(--nav-h) - 128px);
 }
 .hero-left{padding:32px 0;}
 .hero-eyebrow{margin-bottom:32px;}
@@ -269,6 +289,71 @@ img,svg{display:block;max-width:100%;}
 .section{padding:120px var(--pad);position:relative;}
 .section.alt{background:var(--bk-1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
 .section.paper{background:var(--paper);color:var(--bk);}
+
+/* ── IVORY (high-contrast white section, used inside dark theme) ── */
+.section.ivory{
+  background:#F4F5F7;color:#0A0B0E;
+  border-top:1px solid rgba(10,10,10,0.08);
+  border-bottom:1px solid rgba(10,10,10,0.08);
+}
+.section.ivory .sec-head .left .ti{color:#0A0B0E;}
+.section.ivory .sec-head .left .nx{color:#5A5F66;}
+.section.ivory .sec-head .left .nx b{color:#0A0B0E;}
+.section.ivory .sec-head .left .ti .cy{color:#0A0B0E;border-bottom:3px solid var(--cy);padding-bottom:2px;}
+.section.ivory .sec-head .right{color:#4C5456;}
+.section.ivory .voices{background:#fff;border-color:rgba(10,10,10,0.08);}
+.section.ivory .voice{border-color:rgba(10,10,10,0.08);}
+.section.ivory .voice:hover{background:#F7F8FA;}
+.section.ivory .voice blockquote{color:rgba(10,10,10,0.88);}
+.section.ivory .voice .person{border-color:rgba(10,10,10,0.08);}
+.section.ivory .voice .who .nm{color:#0A0B0E;}
+.section.ivory .voice .who .ti{color:#5A5F66;}
+.section.ivory .voice .avatar{background:#F0F2F4;border-color:rgba(10,10,10,0.10);color:#0A0B0E;}
+.section.ivory .matrix,
+.section.ivory .industries,
+.section.ivory .console{background:#fff;border-color:rgba(10,10,10,0.08);}
+.section.ivory .cell,
+.section.ivory .industries .ind{border-right-color:rgba(10,10,10,0.08);border-bottom-color:rgba(10,10,10,0.08);border-top-color:rgba(10,10,10,0.08);border-left-color:rgba(10,10,10,0.08);}
+.section.ivory .cell.head{background:#F7F8FA;}
+.section.ivory .cell.head .name{color:#0A0B0E;}
+.section.ivory .cell h3.pname,
+.section.ivory .cell.sub h4{color:#0A0B0E;}
+.section.ivory .cell .pname-cn{color:#5A5F66;}
+.section.ivory .cell .pdesc{color:rgba(10,10,10,0.7);}
+.section.ivory .cell:hover{background:#F7F8FA;}
+.section.ivory .cell.featured{background:radial-gradient(circle at 80% 100%, rgba(0,193,212,0.08), transparent 60%), #F7F8FA;}
+.section.ivory .industries .ind .ind-name{color:#0A0B0E;}
+.section.ivory .industries .ind:hover{background:#F7F8FA;}
+.section.ivory .mono{color:#5A5F66;}
+
+/* Products on ivory */
+.section.ivory .cell.head .meta{color:#5A5F66;}
+.section.ivory .cell .kicker{color:#5A5F66;}
+.section.ivory .cell .kicker .nm{color:#0A0B0E;}
+.section.ivory .cell h3.pname{color:#0A0B0E;}
+.section.ivory .cell .role{color:#0A0B0E;}
+.section.ivory .cell .plink{color:#0A0B0E;}
+.section.ivory .cell .plink span{color:var(--cy);}
+.section.ivory .cell.featured .pname{color:#0A0B0E;}
+.section.ivory h2.ti .cy{color:var(--cy);border-bottom:none;padding-bottom:0;}
+
+/* Research on ivory */
+.section.ivory .research{background:#fff;border-color:rgba(10,10,10,0.08);}
+.section.ivory .research-left{background:linear-gradient(180deg, #F7F8FA, #fff);border-color:rgba(10,10,10,0.08);}
+.section.ivory .research-left .ek{color:#5A5F66;}
+.section.ivory .research-left h3{color:#0A0B0E;}
+.section.ivory .research-left h3 .cy{color:#0A0B0E;border-bottom:3px solid var(--cy);padding-bottom:2px;}
+.section.ivory .research-left p{color:rgba(10,10,10,0.7);}
+.section.ivory .research-left .stats{border-color:rgba(10,10,10,0.08);}
+.section.ivory .research-left .stats .s{border-color:rgba(10,10,10,0.08);}
+.section.ivory .research-left .stats .n{color:#0A0B0E;}
+.section.ivory .research-left .stats .l{color:#5A5F66;}
+.section.ivory .paper{border-color:rgba(10,10,10,0.08);color:#0A0B0E;}
+.section.ivory .paper:hover{background:#F7F8FA;}
+.section.ivory .paper .nx{color:#5A5F66;}
+.section.ivory .paper .ti{color:#0A0B0E;}
+.section.ivory .paper .meta{color:#5A5F66;}
+.section.ivory .paper .arr{color:#5A5F66;}
 .section-inner{max-width:var(--maxw);margin:0 auto;}
 .sec-head{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -1009,25 +1094,19 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <nav class="nav" id="nav" data-screen-label="Nav">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">
-      <svg viewBox="0 0 482 155" fill="none" aria-label="Frontis">
-        <circle cx="94.6" cy="77.3" r="66.2" transform="rotate(180 94.6 77.3)" stroke="currentColor" stroke-width="4.27"/>
-        <path d="M159.5 87.8c0 7.5-1.7 13.1-4.9 20.1-3.2 6.9-7.9 13.2-13.9 18.5-5.9 5.3-13 9.5-20.7 12.4-7.8 2.9-16.1 4.4-24.5 4.4-8.4 0-16.7-1.5-24.5-4.4-7.8-2.9-14.8-7.1-20.8-12.4C44.3 121.1 39.6 114.8 36.4 107.9 33.2 101 31.5 95.3 31.5 87.8h64h64Z" fill="currentColor"/>
-        <line x1="9.9" y1="92.3" x2="179.6" y2="92.3" stroke="#00C1D4" stroke-width="12.8"/>
-        <text x="225" y="80" fill="currentColor" font-family="Space Grotesk" font-size="48" font-weight="700" letter-spacing="-1">FRONTIS</text>
-      </svg>
-      <span class="zh">衔远科技</span>
+      <img src="assets/frontis-horizontal-dark.svg" alt="Frontis" />
     </a>
     <div class="nav-links">
-      <a href="#products"><span class="num">01</span> 产品矩阵</a>
-      <a href="#tech"><span class="num">02</span> 核心技术</a>
-      <a href="#corps"><span class="num">03</span> 专家军团</a>
-      <a href="#cases"><span class="num">04</span> 行业实践</a>
-      <a href="#news"><span class="num">05</span> 动态</a>
-      <a href="#about"><span class="num">06</span> 公司</a>
+      <a href="#hero"><span class="dot"></span><span data-i18n>首页</span></a>
+      <a href="#products"><span class="dot"></span><span data-i18n>产品与技术</span></a>
+      <a href="#cases"><span class="dot"></span><span data-i18n>场景实践</span></a>
+      <a href="#news"><span class="dot"></span><span data-i18n>最新动态</span></a>
+      <a href="#about"><span class="dot"></span><span data-i18n>关于公司</span></a>
+      <a href="#careers"><span class="dot"></span><span data-i18n>加入我们</span></a>
     </div>
     <div class="nav-right">
-      <div class="lang-switch"><span class="on">中</span><span>EN</span></div>
-      <a href="#cta" class="btn btn-sm">申请试用 <span class="arr">→</span></a>
+      <div class="lang-switch"><span class="on" data-lang="zh">中</span><span data-lang="en">EN</span></div>
+      <a href="#cta" class="btn btn-sm"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>申请试用</span></span></span></span> <span class="arr">→</span></a>
     </div>
   </div>
 </nav>
@@ -1048,25 +1127,25 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-eyebrow eyebrow">通专融合 · 重新定义专家AI</div>
+      <div class="hero-eyebrow eyebrow"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>通专融合 · 重新定义专家AI</span></span></span></span></div>
 
       <h1 class="hero-h1">
-        <span class="row"><span>让企业进入</span></span>
-        <span class="row"><span class="cy">AI 自动驾驶</span></span>
-        <span class="row"><span class="stroke">时代。</span></span>
+        <span class="row"><span><span data-i18n><span data-i18n><span data-i18n><span data-i18n>让企业进入</span></span></span></span></span></span>
+        <span class="row"><span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 自动驾驶</span></span></span></span></span></span>
+        <span class="row"><span class="stroke"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>时代。</span></span></span></span></span></span>
       </h1>
       <div class="hero-en">The L4 Transformation Layer for Expert AI</div>
-      <p class="hero-sub">Frontis 衔远科技以自研 SAGE 通专融合架构，占据 AI 产业 L4 转化层，将基础大模型工业化生产为可持续进化的企业专家 AI。</p>
+      <p class="hero-sub">Frontis 衔远科技以自研 SAGE 通专融合<span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span>，占据 AI 产业 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>L4 转化层</span></span></span></span>，将<span data-i18n><span data-i18n><span data-i18n><span data-i18n>基础大模型</span></span></span></span>工业化生产为可持续进化的企业专家 AI。</p>
       <div class="hero-ctas">
-        <a href="#products" class="btn">探索 Frontis OS <span class="arr">→</span></a>
-        <a href="#cta" class="btn btn-ghost">申请试用</a>
+        <a href="#products" class="btn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>探索 Frontis OS</span></span></span></span> <span class="arr">→</span></a>
+        <a href="#cta" class="btn btn-ghost"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>申请试用</span></span></span></span></a>
       </div>
 
       <div class="hero-meta">
-        <div class="m"><div class="num"><span data-count="30">0</span><i>+</i></div><div class="lbl">Industry Cases</div><div class="lbl-cn">行业落地</div></div>
-        <div class="m"><div class="num"><span data-count="50">0</span><i>M ¥</i></div><div class="lbl">ARR 2026</div><div class="lbl-cn">年化合同</div></div>
+        <div class="m"><div class="num"><span data-count="30">0</span><i>+</i></div><div class="lbl">Industry Cases</div><div class="lbl-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业落地</span></span></span></span></div></div>
+        <div class="m"><div class="num"><span data-count="50">0</span><i>M ¥</i></div><div class="lbl">ARR 2026</div><div class="lbl-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>年化合同</span></span></span></span></div></div>
         <div class="m"><div class="num">L4<i>层</i></div><div class="lbl">Transformation</div><div class="lbl-cn">通专融合</div></div>
-        <div class="m"><div class="num"><span data-count="10">0</span><i>+</i></div><div class="lbl">Expert Roles</div><div class="lbl-cn">AI 专家</div></div>
+        <div class="m"><div class="num"><span data-count="10">0</span><i>+</i></div><div class="lbl">Expert Roles</div><div class="lbl-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span></div></div>
       </div>
     </div>
 
@@ -1077,19 +1156,19 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <span><b>L4</b> · TRANSFORMATION</span>
       </div>
       <div class="stack">
-        <div class="layer"><span class="lv">L5</span><span class="ln">垂直应用</span><span class="le">APPS</span></div>
+        <div class="layer"><span class="lv">L5</span><span class="ln"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>垂直应用</span></span></span></span></span><span class="le">APPS</span></div>
         <div class="layer l4">
           <span class="lv">L4</span>
           <span class="ln">SAGE 通专融合<em>SYNERGISTIC ARCHITECTURE FOR GENERALIZED EXPERTISE</em></span>
           <span class="le">FRONTIS</span>
         </div>
-        <div class="layer"><span class="lv">L3</span><span class="ln">基础大模型</span><span class="le">FOUNDATION</span></div>
-        <div class="layer"><span class="lv">L2</span><span class="ln">算法框架</span><span class="le">FRAMEWORK</span></div>
+        <div class="layer"><span class="lv">L3</span><span class="ln"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>基础大模型</span></span></span></span></span><span class="le">FOUNDATION</span></div>
+        <div class="layer"><span class="lv">L2</span><span class="ln"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>算法框架</span></span></span></span></span><span class="le">FRAMEWORK</span></div>
         <div class="layer"><span class="lv">L1</span><span class="ln">算力 · 数据</span><span class="le">INFRASTRUCTURE</span></div>
       </div>
       <div class="feet">
-        <div class="f"><div class="ft">META AGENT</div><div class="fn">元智能体</div><div class="fc">Multi-agent orchestration</div></div>
-        <div class="f"><div class="ft">TTRL · RL</div><div class="fn">持续强化学习</div><div class="fc">Test-Time evolution</div></div>
+        <div class="f"><div class="ft">META AGENT</div><div class="fn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>元智能体</span></span></span></span></div><div class="fc">Multi-agent orchestration</div></div>
+        <div class="f"><div class="ft">TTRL · RL</div><div class="fn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>持续强化学习</span></span></span></span></div><div class="fc">Test-Time evolution</div></div>
       </div>
     </aside>
   </div>
@@ -1109,10 +1188,10 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     <span>Meta Agent</span>
     <span><b>TTRL</b> Test-Time RL</span>
     <span>Full-Stack RL</span>
-    <span>Frontis OS · 大观平台</span>
-    <span>Leadeep · 决策层</span>
-    <span>Syngents · 执行层</span>
-    <span><b>30+</b> 行业落地</span>
+    <span>Frontis OS · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>大观平台</span></span></span></span></span>
+    <span>Leadeep · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>决策层</span></span></span></span></span>
+    <span>Syngents · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>执行层</span></span></span></span></span>
+    <span><b>30+</b> <span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业落地</span></span></span></span></span>
     <!-- duplicate -->
     <span><b>L4</b> 转化层</span>
     <span>通专融合 General-Specialist Fusion</span>
@@ -1120,52 +1199,52 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     <span>Meta Agent</span>
     <span><b>TTRL</b> Test-Time RL</span>
     <span>Full-Stack RL</span>
-    <span>Frontis OS · 大观平台</span>
-    <span>Leadeep · 决策层</span>
-    <span>Syngents · 执行层</span>
-    <span><b>30+</b> 行业落地</span>
+    <span>Frontis OS · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>大观平台</span></span></span></span></span>
+    <span>Leadeep · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>决策层</span></span></span></span></span>
+    <span>Syngents · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>执行层</span></span></span></span></span>
+    <span><b>30+</b> <span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业落地</span></span></span></span></span>
   </div>
 </div>
 
 <!-- PRODUCTS -->
-<section class="section" id="products" data-screen-label="02 Products">
+<section class="section ivory" id="products" data-screen-label="02 Products">
   <div class="section-inner">
     <div class="sec-head reveal">
       <div class="left">
-        <div class="nx"><b>02</b> · 产品矩阵 / PRODUCT MATRIX</div>
-        <h2 class="ti">一个平台，<br>一支 <span class="cy">AI 专家军团</span>。</h2>
+        <div class="nx"><b>02</b> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>产品矩阵</span></span></span></span> / PRODUCT MATRIX</div>
+        <h2 class="ti" data-zh-html="一个平台，<br>一支 &lt;span class=&quot;cy&quot;&gt;AI 专家军团&lt;/span&gt;。" data-en-html="ONE PLATFORM,<br>ONE &lt;span class=&quot;cy&quot;&gt;AI EXPERT CORPS&lt;/span&gt;."><span class="zh-only">一个平台，<br>一支 <span class="cy">AI 专家军团</span>。</span><span class="en-only" style="display:none">ONE PLATFORM,<br>ONE <span class="cy">AI EXPERT CORPS</span>.</span></h2>
       </div>
-      <div class="right">从数据底座到协同创新，Frontis OS 为企业提供从原料到生产线、再到协作工作空间的完整专家 AI 生产能力。</div>
+      <div class="right">从<span data-i18n><span data-i18n><span data-i18n><span data-i18n>数据底座</span></span></span></span>到<span data-i18n><span data-i18n><span data-i18n><span data-i18n>协同创新</span></span></span></span>，Frontis OS 为企业提供从原料到生产线、再到协作工作空间的完整专家 AI 生产能力。</div>
     </div>
 
     <div class="matrix reveal">
       <div class="cell head span-12">
-        <div class="name">Frontis OS · 大观平台</div>
+        <div class="name">Frontis OS · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>大观平台</span></span></span></span></div>
         <div class="meta">Enterprise AI Production Platform · v4.2</div>
       </div>
 
       <div class="cell span-4">
-        <div class="kicker"><span class="nm">01</span> · 数据底座</div>
+        <div class="kicker"><span class="nm">01</span> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>数据底座</span></span></span></span></div>
         <h3 class="pname">Matrix</h3>
-        <div class="pname-cn">FRONTIS MATRIX · 标准化数据底座</div>
-        <div class="pdesc">标准化数据连接器与行业知识图谱。统一接入企业异构数据，沉淀专业领域知识为可计算资产，为专家 AI 训练提供高质量燃料。</div>
-        <div class="plink">了解 Matrix <span>→</span></div>
+        <div class="pname-cn">FRONTIS MATRIX · 标准化<span data-i18n><span data-i18n><span data-i18n><span data-i18n>数据底座</span></span></span></span></div>
+        <div class="pdesc">标准化数据连接器与<span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业知识图谱</span></span></span></span>。统一接入企业异构数据，沉淀专业领域知识为可计算资产，为专家 AI 训练提供高质量燃料。</div>
+        <div class="plink"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>了解 Matrix</span></span></span></span> <span>→</span></div>
       </div>
 
       <div class="cell span-4">
-        <div class="kicker"><span class="nm">02</span> · 生产引擎</div>
+        <div class="kicker"><span class="nm">02</span> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>生产引擎</span></span></span></span></div>
         <h3 class="pname">Dynamics</h3>
         <div class="pname-cn">FRONTIS DYNAMICS · 工业化生产工具链</div>
-        <div class="pdesc">从语料治理到 RL 全栈训练、再到部署与持续进化的全生命周期工具链。让企业自有 AI 专家具备生产线级别的可控性与可扩展性。</div>
-        <div class="plink">了解 Dynamics <span>→</span></div>
+        <div class="pdesc">从语料治理到 RL 全栈训练、再到部署与持续进化的全生命周期工具链。让企业自有 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>具备生产线级别的可控性与可扩展性。</div>
+        <div class="plink"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>了解 Dynamics</span></span></span></span> <span>→</span></div>
       </div>
 
       <div class="cell span-4 featured">
-        <div class="kicker" style="color:var(--or)"><span class="nm">03</span> · 协同创新</div>
+        <div class="kicker" style="color:var(--or)"><span class="nm">03</span> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>协同创新</span></span></span></span></div>
         <h3 class="pname">CIP</h3>
-        <div class="pname-cn">协同创新平台 · COLLABORATIVE INNOVATION PLATFORM</div>
-        <div class="pdesc">企业级 AI 专家工作空间，由 Leadeep 决策层与 Syngents 执行层共同组成，让 AI 专家与员工真正肩并肩协作。</div>
-        <div class="plink">了解 CIP <span>→</span></div>
+        <div class="pname-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>协同创新</span></span></span></span>平台 · COLLABORATIVE INNOVATION PLATFORM</div>
+        <div class="pdesc">企业级 <span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span>工作空间，由 Leadeep <span data-i18n><span data-i18n><span data-i18n><span data-i18n>决策层</span></span></span></span>与 Syngents <span data-i18n><span data-i18n><span data-i18n><span data-i18n>执行层</span></span></span></span>共同组成，让 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>与员工真正肩并肩协作。</div>
+        <div class="plink"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>了解 CIP</span></span></span></span> <span>→</span></div>
         <svg class="featured-vis" viewBox="0 0 200 200" fill="none">
           <circle cx="100" cy="100" r="40" stroke="#00C1D4" stroke-width="1"/>
           <circle cx="100" cy="100" r="70" stroke="#00C1D4" stroke-width="1" opacity="0.5"/>
@@ -1175,17 +1254,17 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       </div>
 
       <div class="cell sub span-6">
-        <div class="kicker"><span class="nm">CIP</span> · 决策层</div>
+        <div class="kicker"><span class="nm">CIP</span> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>决策层</span></span></span></span></div>
         <h4>Leadeep</h4>
-        <div class="role">领导者 AI 副驾驶</div>
-        <div class="pdesc">CEO Coach、CFO Coach、战略顾问、市场情报官—— 面向高管的 AI 专家，提供战略诊断、竞争分析、资源决策的实时副驾驶。</div>
+        <div class="role"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>领导者 AI 副驾驶</span></span></span></span></div>
+        <div class="pdesc">CEO Coach、CFO Coach、战略顾问、市场情报官—— 面向高管的 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>，提供战略诊断、竞争分析、资源决策的实时副驾驶。</div>
       </div>
 
       <div class="cell sub span-6" style="border-right:none;">
-        <div class="kicker"><span class="nm">CIP</span> · 执行层</div>
+        <div class="kicker"><span class="nm">CIP</span> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>执行层</span></span></span></span></div>
         <h4>Syngents</h4>
-        <div class="role">员工 AI 协作者</div>
-        <div class="pdesc">研发、营销、供应链、HR、培训 —— 10+ AI 专家角色与员工肩并肩工作，在业务一线持续交付高价值产出。</div>
+        <div class="role"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>员工 AI 协作者</span></span></span></span></div>
+        <div class="pdesc">研发、营销、<span data-i18n><span data-i18n><span data-i18n><span data-i18n>供应链</span></span></span></span>、HR、培训 —— 10+ <span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>角色</span></span></span></span>与员工肩并肩工作，在业务一线持续交付高价值产出。</div>
       </div>
     </div>
   </div>
@@ -1196,8 +1275,8 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   <div class="section-inner">
     <div class="sec-head reveal">
       <div class="left">
-        <div class="nx"><b>03</b> · 核心技术 / CORE TECHNOLOGY</div>
-        <h2 class="ti"><span class="cy">SAGE</span> 架构<br>L4 通专融合转化层。</h2>
+        <div class="nx"><b>03</b> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>核心技术</span></span></span></span> / CORE TECHNOLOGY</div>
+        <h2 class="ti"><span class="cy">SAGE</span> <span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span><br><span data-i18n><span data-i18n><span data-i18n><span data-i18n>L4 通专融合转化层。</span></span></span></span></h2>
       </div>
       <div class="right">SAGE — <em>Synergistic Architecture for Generalized Expertise</em>。将通用大模型的能力与垂直领域的专业知识进行工业化融合，形成可持续进化的企业专家 AI。</div>
     </div>
@@ -1206,7 +1285,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <div class="sage-stack-big reveal">
         <div class="sage-row">
           <span class="lv">L5</span>
-          <div class="info"><div class="nm">垂直应用</div><div class="desc">企业自研 / 三方应用层</div></div>
+          <div class="info"><div class="nm"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>垂直应用</span></span></span></span></div><div class="desc">企业自研 / 三方应用层</div></div>
           <div class="badge">APPS</div>
         </div>
         <div class="sage-row l4-row">
@@ -1216,17 +1295,17 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         </div>
         <div class="sage-row">
           <span class="lv">L3</span>
-          <div class="info"><div class="nm">基础大模型</div><div class="desc">通用能力 / Foundation Models</div></div>
+          <div class="info"><div class="nm"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>基础大模型</span></span></span></span></div><div class="desc">通用能力 / Foundation Models</div></div>
           <div class="badge">FOUNDATION</div>
         </div>
         <div class="sage-row">
           <span class="lv">L2</span>
-          <div class="info"><div class="nm">算法框架</div><div class="desc">训练 / 推理 / 评测框架</div></div>
+          <div class="info"><div class="nm"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>算法框架</span></span></span></span></div><div class="desc">训练 / 推理 / 评测框架</div></div>
           <div class="badge">FRAMEWORK</div>
         </div>
         <div class="sage-row">
           <span class="lv">L1</span>
-          <div class="info"><div class="nm">算力与数据基础设施</div><div class="desc">Compute · Storage · Data</div></div>
+          <div class="info"><div class="nm"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>算力与数据基础设施</span></span></span></span></div><div class="desc">Compute · Storage · Data</div></div>
           <div class="badge">INFRA</div>
         </div>
       </div>
@@ -1236,25 +1315,25 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <div class="tech-grid">
           <div class="tech-card">
             <div class="tk">01 · META AGENT</div>
-            <h5>元智能体</h5>
+            <h5><span data-i18n><span data-i18n><span data-i18n><span data-i18n>元智能体</span></span></span></span></h5>
             <div class="en">Multi-agent orchestration</div>
             <p>统一调度多角色专家 AI，自主任务分解、跨角色协作、结果监督。让一支 AI 团队可控运转。</p>
           </div>
           <div class="tech-card">
             <div class="tk">02 · TTRL</div>
-            <h5>持续强化学习</h5>
-            <div class="en">Test-Time RL · 在线进化</div>
+            <h5><span data-i18n><span data-i18n><span data-i18n><span data-i18n>持续强化学习</span></span></span></span></h5>
+            <div class="en">Test-Time RL · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>在线进化</span></span></span></span></div>
             <p>专家 AI 在实际应用中持续接收反馈、自我优化，形成可衡量的能力曲线。</p>
           </div>
           <div class="tech-card">
             <div class="tk">03 · FULL-STACK RL</div>
-            <h5>全栈 RL 训练</h5>
+            <h5><span data-i18n><span data-i18n><span data-i18n><span data-i18n>全栈 RL 训练</span></span></span></span></h5>
             <div class="en">SFT · RLHF · TTRL pipeline</div>
             <p>从监督微调到偏好学习再到测试时强化学习的完整链路，工业化生产任意行业的专家模型。</p>
           </div>
           <div class="tech-card">
             <div class="tk">04 · KNOWLEDGE</div>
-            <h5>行业知识图谱</h5>
+            <h5><span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业知识图谱</span></span></span></span></h5>
             <div class="en">Domain knowledge graph</div>
             <p>与 Matrix 联动，沉淀企业专业知识为结构化资产，让 AI 在业务语境内做出专家级判断。</p>
           </div>
@@ -1269,10 +1348,10 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   <div class="section-inner">
     <div class="sec-head reveal">
       <div class="left">
-        <div class="nx"><b>04</b> · AI 专家军团 / AI EXPERT CORPS</div>
+        <div class="nx"><b>04</b> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>军团 / AI EXPERT CORPS</div>
         <h2 class="ti">3 层体系 · <span class="cy">10+</span> 专家<br>覆盖战略 · 场景 · 管理。</h2>
       </div>
-      <div class="right">不是单一 Copilot，而是一支可编排的 AI 专家团队。从 CEO 决策到一线执行，每个角色都具备独立的领域能力与可衡量的产出。</div>
+      <div class="right">不是单一 Copilot，而是一支可编排的 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>团队。从 CEO 决策到一线执行，每个角色都具备独立的领域能力与可衡量的产出。</div>
     </div>
 
     <div class="corps reveal">
@@ -1310,17 +1389,17 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         </svg>
         <div class="legend t1">
           <div class="num">04</div>
-          <b>战略层</b>
+          <b><span data-i18n><span data-i18n><span data-i18n><span data-i18n>战略层</span></span></span></span></b>
           <span>STRATEGY</span>
         </div>
         <div class="legend t2">
           <div class="num">06</div>
-          <b>场景层</b>
+          <b><span data-i18n><span data-i18n><span data-i18n><span data-i18n>场景层</span></span></span></span></b>
           <span>SCENE</span>
         </div>
         <div class="legend t3">
           <div class="num">04</div>
-          <b>管理层</b>
+          <b><span data-i18n><span data-i18n><span data-i18n><span data-i18n>管理层</span></span></span></span></b>
           <span>MANAGEMENT</span>
         </div>
       </div>
@@ -1329,13 +1408,13 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <div class="corps-tier">
           <div class="nx">T1</div>
           <div>
-            <h4>战略专家 · 决策层</h4>
+            <h4><span data-i18n><span data-i18n><span data-i18n><span data-i18n>战略专家 · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>决策层</span></span></span></span></span></span></span></span></h4>
             <div class="en">STRATEGY EXPERTS · TOP TIER</div>
             <div class="roles">
               <span class="role-tag">CEO Coach</span>
               <span class="role-tag">CFO Coach</span>
-              <span class="role-tag">竞争情报</span>
-              <span class="role-tag">增长策略</span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>竞争情报</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>增长策略</span></span></span></span></span>
             </div>
           </div>
           <div class="ct">04</div>
@@ -1343,15 +1422,15 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <div class="corps-tier">
           <div class="nx">T2</div>
           <div>
-            <h4>高价值场景专家 · 业务层</h4>
+            <h4><span data-i18n><span data-i18n><span data-i18n><span data-i18n>高价值场景专家 · 业务层</span></span></span></span></h4>
             <div class="en">SCENE EXPERTS · MID TIER</div>
             <div class="roles">
-              <span class="role-tag">市场分析师</span>
-              <span class="role-tag">研发创新</span>
-              <span class="role-tag">生产规划</span>
-              <span class="role-tag">供应链</span>
-              <span class="role-tag">商品企划</span>
-              <span class="role-tag">渠道运营</span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>市场分析师</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>研发创新</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>生产规划</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>供应链</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>商品企划</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>渠道运营</span></span></span></span></span>
             </div>
           </div>
           <div class="ct">06</div>
@@ -1359,13 +1438,13 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <div class="corps-tier">
           <div class="nx">T3</div>
           <div>
-            <h4>管理专家 · 职能层</h4>
+            <h4><span data-i18n><span data-i18n><span data-i18n><span data-i18n>管理专家 · 职能层</span></span></span></span></h4>
             <div class="en">MANAGEMENT EXPERTS · BASE TIER</div>
             <div class="roles">
-              <span class="role-tag">HR 专家</span>
-              <span class="role-tag">培训教练</span>
-              <span class="role-tag">销售教练</span>
-              <span class="role-tag">运营专家</span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>HR 专家</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>培训教练</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>销售教练</span></span></span></span></span>
+              <span class="role-tag"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>运营专家</span></span></span></span></span>
             </div>
           </div>
           <div class="ct">04</div>
@@ -1378,12 +1457,12 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <!-- MANIFEST QUOTE -->
 <section class="manifest" data-screen-label="Manifesto">
   <div class="manifest-inner reveal">
-    <div class="eyebrow" style="margin-bottom:36px;">MANIFESTO · 我们相信</div>
-    <p class="quote">基础模型只是<span class="stroke">起点</span>。<br>真正的产业变革，<br>发生在 <span class="cy">L4 转化层</span> ——<br>把通用智能<br>变成<span class="cy">可持续进化的专家</span>。</p>
+    <div class="eyebrow" style="margin-bottom:36px;"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>MANIFESTO · 我们相信</span></span></span></span></div>
+    <p class="quote">基础模型只是<span class="stroke"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>起点</span></span></span></span></span>。<br>真正的产业变革，<br>发生在 <span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>L4 转化层</span></span></span></span></span> ——<br>把通用智能<br>变成<span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>可持续进化的专家</span></span></span></span></span>。</p>
     <div class="meta">
       <div class="item"><div class="lab">Founded</div><div class="val">2021 · Beijing</div></div>
       <div class="item"><div class="lab">Stage</div><div class="val">Series A · 2026</div></div>
-      <div class="item"><div class="lab">Mission</div><div class="val">让每家企业拥有自己的 AI 专家军团</div></div>
+      <div class="item"><div class="lab">Mission</div><div class="val">让每家企业拥有自己的 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>军团</div></div>
       <div class="item"><div class="lab">Position</div><div class="val">L4 通专融合转化层</div></div>
     </div>
   </div>
@@ -1392,37 +1471,37 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <!-- METRICS -->
 <section class="section" style="padding:0;" data-screen-label="Metrics">
   <div class="metrics" id="metrics">
-    <div class="metric"><div class="num"><span data-count="30">0</span><i>+</i></div><div class="lab">Industry Cases</div><div class="lab-cn">行业落地案例</div></div>
-    <div class="metric"><div class="num"><span data-count="50">0</span><i>M ¥</i></div><div class="lab">ARR 2026</div><div class="lab-cn">年化合同收入</div></div>
-    <div class="metric"><div class="num"><span data-count="10">0</span><i>+</i></div><div class="lab">Expert Roles</div><div class="lab-cn">AI 专家角色</div></div>
-    <div class="metric"><div class="num"><span data-count="3">0</span><i>城</i></div><div class="lab">Offices</div><div class="lab-cn">北京 上海 厦门</div></div>
+    <div class="metric"><div class="num"><span data-count="30">0</span><i>+</i></div><div class="lab">Industry Cases</div><div class="lab-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业落地</span></span></span></span>案例</span></span></span></span></div></div>
+    <div class="metric"><div class="num"><span data-count="50">0</span><i>M ¥</i></div><div class="lab">ARR 2026</div><div class="lab-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n>年化合同</span></span></span></span>收入</span></span></span></span></div></div>
+    <div class="metric"><div class="num"><span data-count="10">0</span><i>+</i></div><div class="lab">Expert Roles</div><div class="lab-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>角色</span></span></span></span></div></div>
+    <div class="metric"><div class="num"><span data-count="3">0</span><i>城</i></div><div class="lab">Offices</div><div class="lab-cn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>北京 上海 厦门</span></span></span></span></div></div>
   </div>
 </section>
 
 <!-- INDUSTRIES -->
-<section class="section alt" id="cases" data-screen-label="05 Industries">
+<section class="section ivory" id="cases" data-screen-label="05 Industries">
   <div class="section-inner">
     <div class="sec-head reveal">
       <div class="left">
-        <div class="nx"><b>05</b> · 行业实践 / INDUSTRY DEPLOYMENTS</div>
-        <h2 class="ti">在 <span class="cy">12+ 行业</span><br>落地的专家 AI。</h2>
+        <div class="nx"><b>05</b> · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业实践</span></span></span></span> / INDUSTRY DEPLOYMENTS</div>
+        <h2 class="ti">在 <span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>12+ 行业</span></span></span></span></span><br><span data-i18n><span data-i18n><span data-i18n><span data-i18n>落地的专家 AI。</span></span></span></span></h2>
       </div>
-      <div class="right">从快消到制造，从金融到能源，Frontis OS 已在多个行业产线建立可衡量的 AI 专家产能。客户 Logo 根据保密协议隐去。</div>
+      <div class="right">从快消到制造，从金融到能源，Frontis OS 已在多个行业产线建立可衡量的 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>产能。客户 Logo 根据保密协议隐去。</div>
     </div>
 
     <div class="industries reveal">
-      <div class="ind"><div class="top"><div class="nx">01</div><div class="icon"></div></div><div><div class="ind-name">快消零售</div><div class="ind-en">FMCG · RETAIL</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">02</div><div class="icon"></div></div><div><div class="ind-name">智能制造</div><div class="ind-en">MANUFACTURING</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">03</div><div class="icon"></div></div><div><div class="ind-name">金融服务</div><div class="ind-en">FINANCIAL SERVICES</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">04</div><div class="icon"></div></div><div><div class="ind-name">能源化工</div><div class="ind-en">ENERGY · CHEMICALS</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">05</div><div class="icon"></div></div><div><div class="ind-name">医疗健康</div><div class="ind-en">HEALTHCARE</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">06</div><div class="icon"></div></div><div><div class="ind-name">汽车出行</div><div class="ind-en">AUTO · MOBILITY</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">07</div><div class="icon"></div></div><div><div class="ind-name">物流供应</div><div class="ind-en">LOGISTICS</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">08</div><div class="icon"></div></div><div><div class="ind-name">数字政务</div><div class="ind-en">GOVERNMENT</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">09</div><div class="icon"></div></div><div><div class="ind-name">消费电子</div><div class="ind-en">CONSUMER ELECTRONICS</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">10</div><div class="icon"></div></div><div><div class="ind-name">地产物业</div><div class="ind-en">REAL ESTATE</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">11</div><div class="icon"></div></div><div><div class="ind-name">教育培训</div><div class="ind-en">EDUCATION</div></div></div>
-      <div class="ind"><div class="top"><div class="nx">12</div><div class="icon"></div></div><div><div class="ind-name">媒体内容</div><div class="ind-en">MEDIA</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">01</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>快消零售</span></span></span></span></div><div class="ind-en">FMCG · RETAIL</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">02</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>智能制造</span></span></span></span></div><div class="ind-en">MANUFACTURING</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">03</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>金融服务</span></span></span></span></div><div class="ind-en">FINANCIAL SERVICES</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">04</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>能源化工</span></span></span></span></div><div class="ind-en">ENERGY · CHEMICALS</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">05</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>医疗健康</span></span></span></span></div><div class="ind-en">HEALTHCARE</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">06</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>汽车出行</span></span></span></span></div><div class="ind-en">AUTO · MOBILITY</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">07</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>物流供应</span></span></span></span></div><div class="ind-en">LOGISTICS</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">08</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>数字政务</span></span></span></span></div><div class="ind-en">GOVERNMENT</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">09</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>消费电子</span></span></span></span></div><div class="ind-en">CONSUMER ELECTRONICS</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">10</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>地产物业</span></span></span></span></div><div class="ind-en">REAL ESTATE</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">11</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>教育培训</span></span></span></span></div><div class="ind-en">EDUCATION</div></div></div>
+      <div class="ind"><div class="top"><div class="nx">12</div><div class="icon"></div></div><div><div class="ind-name"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>媒体内容</span></span></span></span></div><div class="ind-en">MEDIA</div></div></div>
     </div>
     <p class="mono" style="margin-top:32px;">CLIENT LOGOS ANONYMIZED UNDER NDA · 客户 LOGO 根据保密协议隐去</p>
   </div>
@@ -1434,9 +1513,9 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     <div class="sec-head reveal">
       <div class="left">
         <div class="nx"><b>05.5</b> · 实景 / FRONTIS CONSOLE</div>
-        <h2 class="ti">看见 AI 专家<br>正在 <span class="cy">为你工作</span>。</h2>
+        <h2 class="ti"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>看见 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span></span></span></span></span><br><span data-i18n><span data-i18n><span data-i18n><span data-i18n>正在</span></span></span></span> <span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>为你工作</span></span></span></span></span>。</h2>
       </div>
-      <div class="right">下方为 Frontis OS 控制台模拟实景：Meta Agent 实时调度多角色 AI 专家、流式生成产出，TTRL 在后台对模型做持续微调。所有数字与日志为脱敏演示数据。</div>
+      <div class="right">下方为 Frontis OS 控制台模拟实景：Meta Agent 实时调度多角色 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>、流式生成产出，TTRL 在后台对模型做持续微调。所有数字与日志为脱敏演示数据。</div>
     </div>
 
     <div class="console reveal" id="console">
@@ -1499,38 +1578,38 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="section" id="voices" data-screen-label="Voices">
+<section class="section ivory" id="voices" data-screen-label="Voices">
   <div class="section-inner">
     <div class="sec-head reveal">
       <div class="left">
         <div class="nx"><b>06</b> · 客户之声 / VOICES</div>
-        <h2 class="ti">来自一线的<br><span class="cy">真实判断</span>。</h2>
+        <h2 class="ti">来自一线的<br><span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>真实判断</span></span></span></span></span>。</h2>
       </div>
       <div class="right">CIO、首席增长官与一线业务负责人，对 Frontis OS 在自家产线上的反馈。署名以化名呈现，原始评价已获授权。</div>
     </div>
     <div class="voices reveal">
       <div class="voice">
         <div class="qmark">"</div>
-        <blockquote>第一次看到 AI 不是停留在 Demo，而是真的进了我们的供应链系统、按周迭代。Frontis 是把"专家"两个字当生产指标来做的团队。</blockquote>
+        <blockquote>第一次看到 AI 不是停留在 Demo，而是真的进了我们的<span data-i18n><span data-i18n><span data-i18n><span data-i18n>供应链</span></span></span></span>系统、按周迭代。Frontis 是把"专家"两个字当生产指标来做的团队。</blockquote>
         <div class="person">
           <div class="avatar">LZ</div>
-          <div class="who"><div class="nm">L. Zhao</div><div class="ti">CIO · 头部快消集团</div></div>
+          <div class="who"><div class="nm">L. Zhao</div><div class="ti">CIO · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>头部快消集团</span></span></span></span></div></div>
         </div>
       </div>
       <div class="voice">
         <div class="qmark">"</div>
-        <blockquote>SAGE 架构带来的不是又一个 Copilot，而是一支可调度的 AI 团队。我们最在意的是它的可控性和可衡量产出 —— 这两点 Frontis 给得很足。</blockquote>
+        <blockquote>SAGE <span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span>带来的不是又一个 Copilot，而是一支可调度的 AI 团队。我们最在意的是它的可控性和可衡量产出 —— 这两点 Frontis 给得很足。</blockquote>
         <div class="person">
           <div class="avatar">WH</div>
-          <div class="who"><div class="nm">W. Han</div><div class="ti">VP TECH · 上市制造企业</div></div>
+          <div class="who"><div class="nm">W. Han</div><div class="ti">VP TECH · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>上市制造企业</span></span></span></span></div></div>
         </div>
       </div>
       <div class="voice">
         <div class="qmark">"</div>
-        <blockquote>从 PoC 到上线只用了 6 周。更重要的是模型在我们业务语境内会持续变好 —— 这是我们以前买"AI 项目"从没体验过的东西。</blockquote>
+        <blockquote>从 PoC 到<span data-i18n><span data-i18n><span data-i18n><span data-i18n>上线</span></span></span></span>只用了 6 周。更重要的是模型在我们业务语境内会持续变好 —— 这是我们以前买"AI 项目"从没体验过的东西。</blockquote>
         <div class="person">
           <div class="avatar">CY</div>
-          <div class="who"><div class="nm">C. Yu</div><div class="ti">CHIEF GROWTH OFFICER · 新消费品牌</div></div>
+          <div class="who"><div class="nm">C. Yu</div><div class="ti">CHIEF GROWTH OFFICER · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>新消费品牌</span></span></span></span></div></div>
         </div>
       </div>
     </div>
@@ -1543,7 +1622,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     <div class="sec-head reveal">
       <div class="left">
         <div class="nx"><b>07</b> · 路线图 / ROADMAP</div>
-        <h2 class="ti">从奠基到 <span class="cy">L4 转化层</span>。</h2>
+        <h2 class="ti">从奠基到 <span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>L4 转化层</span></span></span></span></span>。</h2>
       </div>
       <div class="right">五年时间，把"通专融合"从一个研究命题，做成一条工业级产线。下一站，是把专家 AI 变成产业默认基础设施。</div>
     </div>
@@ -1553,35 +1632,35 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
           <span class="yr">2021 · Q3</span>
           <span class="dot"></span>
           <span class="tag">FOUNDED</span>
-          <h5>北京成立</h5>
+          <h5><span data-i18n><span data-i18n><span data-i18n><span data-i18n>北京成立</span></span></span></span></h5>
           <p>Frontis 衔远科技于北京中关村创立，明确"专家 AI 工业化"长期路线。</p>
         </div>
         <div class="rmile done">
           <span class="yr">2023 · Q2</span>
           <span class="dot"></span>
           <span class="tag">SAGE V1</span>
-          <h5>SAGE 架构 v1</h5>
-          <p>首个版本通专融合架构落地，跑通"基础模型 → 专家模型"的工业化链路。</p>
+          <h5>SAGE <span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span> v1</h5>
+          <p>首个版本通专融合<span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span>落地，跑通"基础模型 → 专家模型"的工业化链路。</p>
         </div>
         <div class="rmile done">
           <span class="yr">2024 · Q4</span>
           <span class="dot"></span>
           <span class="tag">FRONTIS OS</span>
-          <h5>Frontis OS 大观平台</h5>
+          <h5>Frontis OS <span data-i18n><span data-i18n><span data-i18n><span data-i18n>大观平台</span></span></span></span></h5>
           <p>Matrix · Dynamics · CIP 三大产品组合形态确立，进入快消、制造行业产线。</p>
         </div>
         <div class="rmile now">
           <span class="yr">2026 · NOW</span>
           <span class="dot"></span>
           <span class="tag">LIVE</span>
-          <h5>Meta Agent 上线</h5>
-          <p>OS v4.2 引入元智能体多角色协同，10+ AI 专家可被统一编排，A 轮融资完成。</p>
+          <h5>Meta Agent <span data-i18n><span data-i18n><span data-i18n><span data-i18n>上线</span></span></span></span></h5>
+          <p>OS v4.2 引入<span data-i18n><span data-i18n><span data-i18n><span data-i18n>元智能体</span></span></span></span>多角色协同，10+ <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>可被统一编排，A 轮融资完成。</p>
         </div>
         <div class="rmile">
           <span class="yr">2027</span>
           <span class="dot"></span>
           <span class="tag">NEXT</span>
-          <h5>专家 AI 产业基座</h5>
+          <h5><span data-i18n><span data-i18n><span data-i18n><span data-i18n>专家 AI 产业基座</span></span></span></span></h5>
           <p>覆盖 50+ 行业、200+ 角色的专家 AI 库，让企业的 AI 转型成为开箱即用的能力。</p>
         </div>
       </div>
@@ -1590,21 +1669,21 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </section>
 
 <!-- RESEARCH -->
-<section class="section" id="research" data-screen-label="Research">
+<section class="section ivory" id="research" data-screen-label="Research">
   <div class="section-inner">
     <div class="sec-head reveal">
       <div class="left">
         <div class="nx"><b>08</b> · 衔远研究院 / FRONTIS RESEARCH</div>
-        <h2 class="ti">把研究<br>变成<span class="cy">产线能力</span>。</h2>
+        <h2 class="ti">把研究<br>变成<span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>产线能力</span></span></span></span></span>。</h2>
       </div>
       <div class="right">SAGE、TTRL、Meta Agent 与全栈 RL —— 我们的工作首先是研究问题，然后才是产品。下方是近期可公开的论文与白皮书。</div>
     </div>
     <div class="research reveal">
       <div class="research-left">
         <div>
-          <div class="ek">FRONTIS RESEARCH · 研究院</div>
-          <h3>把通专融合<br>做成可工程化的<span class="cy">基础学科</span>。</h3>
-          <p>一支由顶级高校博士与产业专家共同组成的研究队伍，覆盖大模型架构、强化学习、多智能体系统、行业知识工程四个方向，每年定向开放白皮书与开源工具。</p>
+          <div class="ek"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>FRONTIS RESEARCH · 研究院</span></span></span></span></div>
+          <h3>把通专融合<br>做成可工程化的<span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>基础学科</span></span></span></span></span>。</h3>
+          <p>一支由顶级高校博士与产业专家共同组成的研究队伍，覆盖大模型<span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span>、强化学习、多智能体系统、行业知识工程四个方向，每年定向开放白皮书与开源工具。</p>
         </div>
         <div class="stats">
           <div class="s"><div class="n">28</div><div class="l">Papers / Reports</div></div>
@@ -1616,7 +1695,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <a class="paper">
           <span class="nx">P-01</span>
           <div class="info">
-            <div class="ti">SAGE：面向企业产线的通专融合架构</div>
+            <div class="ti">SAGE：面向企业产线的通专融合<span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span></div>
             <div class="meta">2026 · 04 · ARCHITECTURE</div>
           </div>
           <span class="arr">↗</span>
@@ -1632,7 +1711,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <a class="paper">
           <span class="nx">P-03</span>
           <div class="info">
-            <div class="ti">Meta Agent：多角色 AI 专家的可编排协作</div>
+            <div class="ti">Meta Agent：多角色 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>的可编排协作</div>
             <div class="meta">2026 · 02 · MULTI-AGENT</div>
           </div>
           <span class="arr">↗</span>
@@ -1640,7 +1719,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
         <a class="paper">
           <span class="nx">P-04</span>
           <div class="info">
-            <div class="ti">行业知识图谱在专家 AI 训练中的角色</div>
+            <div class="ti"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>行业知识图谱</span></span></span></span>在专家 AI 训练中的角色</div>
             <div class="meta">2025 · 11 · KNOWLEDGE</div>
           </div>
           <span class="arr">↗</span>
@@ -1649,7 +1728,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
           <span class="nx">WP</span>
           <div class="info">
             <div class="ti">Frontis 企业 AI 转型白皮书 2026</div>
-            <div class="meta">2026 · 01 · WHITEPAPER · 限定下载</div>
+            <div class="meta">2026 · 01 · WHITEPAPER · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>限定下载</span></span></span></span></div>
           </div>
           <span class="arr">↗</span>
         </a>
@@ -1674,12 +1753,12 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <article>
         <div class="nm"><span>2026 · 04 · 18</span><span class="cat">FUNDING</span></div>
         <h4>衔远科技完成 A 轮融资，加速专家 AI 工业化落地</h4>
-        <p>本轮融资将用于 SAGE 架构迭代、AI 专家军团扩展，及北京 / 上海双研发中心建设。</p>
+        <p>本轮融资将用于 SAGE <span data-i18n><span data-i18n><span data-i18n><span data-i18n>架构</span></span></span></span>迭代、<span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>军团扩展，及北京 / 上海双研发中心建设。</p>
       </article>
       <article>
         <div class="nm"><span>2026 · 04 · 02</span><span class="cat">PRODUCT</span></div>
         <h4>Frontis OS v4.2 发布，支持跨角色 Meta Agent 协作</h4>
-        <p>新版本引入 Meta Agent 多智能体协同框架，AI 专家之间可自主任务分配与结果监督。</p>
+        <p>新版本引入 Meta Agent 多智能体协同框架，<span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 专家</span></span></span></span>之间可自主任务分配与结果监督。</p>
       </article>
       <article>
         <div class="nm"><span>2026 · 03 · 27</span><span class="cat">RESEARCH</span></div>
@@ -1694,12 +1773,12 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <section class="cta-band" id="cta" data-screen-label="10 CTA">
   <div class="cta-rule"></div>
   <div class="cta-inner reveal">
-    <div class="eyebrow ey">REQUEST DEMO · 申请试用</div>
-    <h2>让企业进入<br><span class="cy">AI 自动驾驶</span> 时代。</h2>
+    <div class="eyebrow ey">REQUEST DEMO · <span data-i18n><span data-i18n><span data-i18n><span data-i18n>申请试用</span></span></span></span></div>
+    <h2><span data-i18n><span data-i18n><span data-i18n><span data-i18n>让企业进入</span></span></span></span><br><span class="cy"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 自动驾驶</span></span></span></span></span> <span data-i18n><span data-i18n><span data-i18n><span data-i18n>时代。</span></span></span></span></h2>
     <p>面向企业领导者、技术负责人与生态伙伴，30 天内完成首个专家 AI 角色的产线部署。</p>
     <div class="cta-btns">
-      <a href="#" class="btn">申请试用 Frontis OS <span class="arr">→</span></a>
-      <a href="#products" class="btn btn-ghost">查看完整产品</a>
+      <a href="#" class="btn"><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n><span data-i18n>申请试用</span></span></span></span> Frontis OS</span></span></span></span> <span class="arr">→</span></a>
+      <a href="#products" class="btn btn-ghost"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>查看完整产品</span></span></span></span></a>
     </div>
   </div>
 </section>
@@ -1709,15 +1788,10 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="logo" style="color:var(--cy);">
-          <svg viewBox="0 0 482 155" fill="none" style="height:30px;">
-            <circle cx="94.6" cy="77.3" r="66.2" transform="rotate(180 94.6 77.3)" stroke="white" stroke-width="4.27"/>
-            <path d="M159.5 87.8c0 7.5-1.7 13.1-4.9 20.1-3.2 6.9-7.9 13.2-13.9 18.5-5.9 5.3-13 9.5-20.7 12.4-7.8 2.9-16.1 4.4-24.5 4.4-8.4 0-16.7-1.5-24.5-4.4-7.8-2.9-14.8-7.1-20.8-12.4C44.3 121.1 39.6 114.8 36.4 107.9 33.2 101 31.5 95.3 31.5 87.8h64h64Z" fill="white"/>
-            <line x1="9.9" y1="92.3" x2="179.6" y2="92.3" stroke="#00C1D4" stroke-width="12.8"/>
-            <text x="225" y="80" fill="white" font-family="Space Grotesk" font-size="48" font-weight="700" letter-spacing="-1">FRONTIS</text>
-          </svg>
+        <div class="logo">
+          <img src="assets/frontis-horizontal-dark.svg" alt="Frontis" style="height:42px;display:block;" />
         </div>
-        <p>衔远科技 — 让企业进入 AI 自动驾驶时代。占据 L4 转化层，把通用大模型工业化生产为可持续进化的企业专家 AI。</p>
+        <p>衔远科技 — <span data-i18n><span data-i18n><span data-i18n><span data-i18n>让企业进入</span></span></span></span> <span data-i18n><span data-i18n><span data-i18n><span data-i18n>AI 自动驾驶</span></span></span></span><span data-i18n><span data-i18n><span data-i18n><span data-i18n>时代。</span></span></span></span>占据 <span data-i18n><span data-i18n><span data-i18n><span data-i18n>L4 转化层</span></span></span></span>，把通用大模型工业化生产为可持续进化的企业专家 AI。</p>
         <div class="offices">
           <span><b>BJ</b> 北京 · 海淀区中关村 · 总部</span>
           <span><b>SH</b> 上海 · 张江科学城 · 研发</span>
@@ -1741,7 +1815,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       </div>
       <div class="footer-col">
         <h5>Company</h5>
-        <a href="#">关于衔远</a>
+        <a href="#"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>关于衔远</span></span></span></span></a>
         <a href="#">Careers</a>
         <a href="#">News</a>
         <a href="#">Contact</a>
@@ -1749,7 +1823,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <div class="footer-col">
         <h5>Connect</h5>
         <a href="#">contact@xianyuan.ai</a>
-        <a href="#">公众号 · 衔远科技</a>
+        <a href="#"><span data-i18n><span data-i18n><span data-i18n><span data-i18n>公众号 · 衔远科技</span></span></span></span></a>
         <a href="#">LinkedIn</a>
         <a href="#">GitHub Research</a>
       </div>
@@ -2211,5 +2285,35 @@ const heroCanvas = (function(){
   try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
 })();
 </script>
+
+<script>
+(function(){
+  const I18N = {"首页":"Home","产品与技术":"Products & Tech","场景实践":"Use Cases","最新动态":"News","关于公司":"Company","加入我们":"Careers","FRONTIS RESEARCH · 研究院":"FRONTIS RESEARCH","MANIFESTO · 我们相信":"MANIFESTO · WE BELIEVE","申请试用 Frontis OS":"Request Demo · Frontis OS","通专融合 · 重新定义专家AI":"GENERAL × SPECIALIST · REDEFINING EXPERT AI","探索 Frontis OS":"Explore Frontis OS","高价值场景专家 · 业务层":"Scene Experts · Mid Tier","了解 Dynamics":"Learn Dynamics","L4 通专融合转化层。":"L4 TRANSFORMATION LAYER.","领导者 AI 副驾驶":"Leadership Co-pilots","战略专家 · 决策层":"Strategy Experts · Top Tier","管理专家 · 职能层":"Management Experts · Base Tier","专家 AI 产业基座":"Expert AI Foundation","公众号 · 衔远科技":"WeChat · Frontis","了解 Matrix":"Learn Matrix","员工 AI 协作者":"Employee Co-workers","算力与数据基础设施":"Compute & Data Infrastructure","落地的专家 AI。":"Expert AI in Production.","全栈 RL 训练":"Full-Stack RL Training","可持续进化的专家":"continuously-evolving experts","北京 上海 厦门":"Beijing · Shanghai · Xiamen","看见 AI 专家":"Watch Expert AI","AI 自动驾驶":"AI AUTONOMOUS","AI 专家角色":"Expert Roles","CEO 副驾驶":"CEO Co-pilot","CFO 副驾驶":"CFO Co-pilot","查看完整产品":"View Products","L4 转化层":"L4 Transformation Layer","持续强化学习":"Test-Time RL","了解 CIP":"Learn CIP","行业知识图谱":"Industry Knowledge Graph","行业落地案例":"Industry Cases","年化合同收入":"ARR 2026","12+ 行业":"12+ Industries","研发创新专家":"R&D Innovator","供应链规划师":"Supply Planner","渠道运营专家":"Channel Operator","头部快消集团":"Top FMCG Group","上市制造企业":"Listed Manufacturer","让企业进入":"ENTERING THE","AI 专家":"Expert Roles","基础大模型":"Foundation Models","市场分析师":"Market Analyst","HR 专家":"HR Expert","竞争情报官":"Intel Officer","增长策略师":"Growth Strategist","新消费品牌":"New Consumer Brand","产品矩阵":"Products","核心技术":"Technology","专家军团":"Expert Corps","行业实践":"Industries","申请试用":"Request Demo","行业落地":"Industry Cases","年化合同":"ARR 2026","元智能体":"Meta Agent","数据底座":"Data Foundation","生产引擎":"Production Engine","协同创新":"Collaborative Innovation","垂直应用":"Vertical Applications","算法框架":"Algorithm Framework","在线进化":"Online evolution","竞争情报":"Competitive Intel","增长策略":"Growth Strategy","研发创新":"R&D Innovation","生产规划":"Production Planner","商品企划":"Merchandising","渠道运营":"Channel Operations","培训教练":"Training Coach","销售教练":"Sales Coach","运营专家":"Operations Expert","快消零售":"FMCG · Retail","智能制造":"Manufacturing","金融服务":"Financial Services","能源化工":"Energy & Chemicals","医疗健康":"Healthcare","汽车出行":"Auto & Mobility","物流供应":"Logistics","数字政务":"Government","消费电子":"Consumer Electronics","地产物业":"Real Estate","教育培训":"Education","媒体内容":"Media","为你工作":"Work","人才专家":"HR Expert","真实判断":"Real Judgment","北京成立":"Founded in Beijing","大观平台":"Enterprise Platform","产线能力":"Production Capability","基础学科":"fundamental discipline","限定下载":"Restricted","关于衔远":"About Frontis","时代。":"ERA.","决策层":"Decision Tier","执行层":"Execution Tier","战略层":"Strategy","场景层":"Scene","管理层":"Management","供应链":"Supply Chain","架构":"Architecture","起点":"starting point","正在":"at","上线":"Launch"};
+  let lang = localStorage.getItem('frontisLang') || 'zh';
+  function apply(){
+    document.documentElement.lang = lang;
+    document.body.dataset.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      if(!el.dataset.zh){ el.dataset.zh = el.textContent; }
+      const zh = el.dataset.zh;
+      const en = I18N[zh] || zh;
+      el.textContent = lang === 'zh' ? zh : en;
+    });
+    document.querySelectorAll('.lang-switch span').forEach(s=>{
+      s.classList.toggle('on', s.dataset.lang === lang);
+    });
+  }
+  document.addEventListener('click', e=>{
+    const t = e.target.closest('.lang-switch span');
+    if(!t || !t.dataset.lang) return;
+    lang = t.dataset.lang;
+    localStorage.setItem('frontisLang', lang);
+    apply();
+  });
+  if(document.readyState !== 'loading') apply();
+  else document.addEventListener('DOMContentLoaded', apply);
+})();
+</script>
+
 </body>
 </html>
